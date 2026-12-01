@@ -422,6 +422,12 @@
     .nx-feat-icon-box.rose { background: #FFF1F2; color: #E11D48; }
     .nx-feat-icon-box.cyan { background: #ECFEFF; color: #0891B2; }
 
+    .nx-feat-body {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
     .nx-card-feature h4 {
         font-size: 1.05rem;
         font-weight: 800;
@@ -920,47 +926,99 @@
             font-size: 0.68rem;
         }
 
-        /* Fitur Unggulan Mobile */
+        /* Section Headings Mobile Proporsional */
+        .nx-section-header {
+            margin-bottom: 22px;
+        }
+
+        .nx-section-title {
+            font-size: 1.5rem !important;
+            margin-bottom: 6px;
+        }
+
+        .nx-section-subtitle {
+            font-size: 0.85rem !important;
+            line-height: 1.5;
+        }
+
+        /* Fitur Unggulan Mobile (Horizontal Ringkas) */
+        .nx-features-grid {
+            --bs-gutter-y: 10px;
+        }
+
         .nx-card-feature {
-            padding: 16px;
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
             border-radius: 16px;
         }
 
         .nx-feat-icon-box {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             font-size: 1.1rem;
-            margin-bottom: 12px;
+            margin-bottom: 0;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .nx-feat-body {
+            min-width: 0;
+            flex: 1 1 auto;
         }
 
         .nx-card-feature h4 {
             font-size: 0.95rem;
-            margin-bottom: 6px;
+            margin-bottom: 3px;
+            line-height: 1.25;
         }
 
         .nx-card-feature p {
-            font-size: 0.78rem;
-            line-height: 1.45;
+            font-size: 0.8rem;
+            line-height: 1.4;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
+        .nx-feat-arrow {
+            margin-top: 0;
+            flex-shrink: 0;
+            font-size: 0.86rem;
+        }
+
+        .nx-feat-arrow-text {
+            display: none;
+        }
+
         /* Spotlight Dark Navy Mobile */
         .nx-spotlight-card {
-            padding: 22px 18px;
+            padding: 20px 16px;
             border-radius: 20px;
-            margin: 0 4px;
+            margin: 0 2px;
+        }
+
+        .nx-spotlight-item {
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .nx-spotlight-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 0.92rem;
         }
 
         .nx-gate-preview-box {
-            margin-top: 24px;
-            padding: 16px;
+            margin-top: 16px;
+            padding: 14px;
         }
 
         .nx-gate-anim-frame {
-            height: 110px;
+            height: 106px;
+            margin: 12px 0;
         }
 
         .nx-spotlight-title {
@@ -968,23 +1026,58 @@
         }
 
         .nx-spotlight-desc {
-            font-size: 0.74rem;
+            font-size: 0.76rem;
+            line-height: 1.4;
         }
 
-        /* Steps & FAQ Mobile */
+        /* Steps Mobile (Timeline Horizontal Ringkas) */
+        .nx-steps-grid {
+            --bs-gutter-y: 10px;
+        }
+
         .nx-step-card {
-            padding: 18px 14px;
-            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            text-align: left;
+            padding: 14px 16px;
+            margin-bottom: 0;
+            border-radius: 16px;
         }
 
+        .nx-step-badge {
+            width: 32px;
+            height: 32px;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+
+        .nx-step-body {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .nx-step-body h4 {
+            font-size: 0.95rem !important;
+            margin-bottom: 4px !important;
+        }
+
+        .nx-step-body p {
+            font-size: 0.82rem !important;
+            line-height: 1.45;
+        }
+
+        /* FAQ Mobile */
         .nx-faq-btn {
             padding: 14px 16px;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
         }
 
         .nx-faq-body {
             padding: 0 16px 14px;
-            font-size: 0.78rem;
+            font-size: 0.84rem;
+            line-height: 1.55;
         }
 
         /* Footer Mobile */
@@ -1001,6 +1094,10 @@
         .nx-footer-mini-card {
             padding: 12px;
             gap: 10px;
+        }
+
+        .nx-footer-mini-sub {
+            font-size: 0.76rem;
         }
 
         .nx-footer-bottom {
@@ -1107,6 +1204,23 @@
         background: #131B2E !important;
         border-color: #1E2D4A !important;
         color: #F1F5F9 !important;
+    }
+
+    /* Soft translucent icon tints in Night Mode */
+    html.dark .nx-feat-icon-box.green { background: rgba(16, 185, 129, 0.14) !important; color: #34D399 !important; }
+    html.dark .nx-feat-icon-box.blue { background: rgba(56, 189, 248, 0.14) !important; color: #38BDF8 !important; }
+    html.dark .nx-feat-icon-box.rose { background: rgba(244, 63, 94, 0.14) !important; color: #FB7185 !important; }
+    html.dark .nx-feat-icon-box.cyan { background: rgba(6, 182, 212, 0.14) !important; color: #22D3EE !important; }
+    html.dark .nx-feat-icon-box.amber { background: rgba(245, 158, 11, 0.14) !important; color: #FBBF24 !important; }
+    html.dark .nx-feat-icon-box.purple { background: rgba(168, 85, 247, 0.14) !important; color: #C084FC !important; }
+
+    html.dark .nx-feat-arrow {
+        color: #38BDF8 !important;
+    }
+
+    html.dark .nx-step-badge {
+        background: rgba(56, 189, 248, 0.14) !important;
+        color: #38BDF8 !important;
     }
 
     html.dark .nx-highlight-title,
@@ -1392,16 +1506,18 @@
                 </p>
             </div>
 
-            <div class="row g-3 g-md-4">
+            <div class="row g-3 g-md-4 nx-features-grid">
                 <!-- 1. Keuangan & Iuran -->
                 <div class="col-12 col-md-6 col-lg-4">
                     <a href="{{ auth()->check() ? (Route::has('laporan.iuran') ? route('laporan.iuran') : url('/laporan/iuran')) : route('login') }}" class="nx-card-feature">
                         <div class="nx-feat-icon-box green">
                             <i class="fas fa-wallet"></i>
                         </div>
-                        <h4>Keuangan &amp; Iuran</h4>
-                        <p>Kelola iuran, kas, dan laporan keuangan warga secara transparan dan akuntabel.</p>
-                        <span class="nx-feat-arrow">Buka Modul <i class="fas fa-arrow-right"></i></span>
+                        <div class="nx-feat-body">
+                            <h4>Keuangan &amp; Iuran</h4>
+                            <p>Kelola iuran, kas, dan laporan keuangan warga secara transparan dan akuntabel.</p>
+                        </div>
+                        <span class="nx-feat-arrow"><span class="nx-feat-arrow-text">Buka Modul</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
 
@@ -1411,9 +1527,11 @@
                         <div class="nx-feat-icon-box blue">
                             <i class="fas fa-file-signature"></i>
                         </div>
-                        <h4>Surat Pengantar Online</h4>
-                        <p>Pengajuan surat pengantar RT/RW secara digital tanpa perlu antre dengan verifikasi cepat.</p>
-                        <span class="nx-feat-arrow">Ajukan Surat <i class="fas fa-arrow-right"></i></span>
+                        <div class="nx-feat-body">
+                            <h4>Surat Pengantar Online</h4>
+                            <p>Pengajuan surat pengantar RT/RW secara digital tanpa perlu antre dengan verifikasi cepat.</p>
+                        </div>
+                        <span class="nx-feat-arrow"><span class="nx-feat-arrow-text">Ajukan Surat</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
 
@@ -1423,9 +1541,11 @@
                         <div class="nx-feat-icon-box rose">
                             <i class="fas fa-qrcode"></i>
                         </div>
-                        <h4>Lapor QR &amp; Pengaduan</h4>
-                        <p>Laporkan masalah fasilitas atau lampu jalan via scan QR code &amp; pengaduan cepat.</p>
-                        <span class="nx-feat-arrow">Lapor Cepat <i class="fas fa-arrow-right"></i></span>
+                        <div class="nx-feat-body">
+                            <h4>Lapor QR &amp; Pengaduan</h4>
+                            <p>Laporkan masalah fasilitas atau lampu jalan via scan QR code &amp; pengaduan cepat.</p>
+                        </div>
+                        <span class="nx-feat-arrow"><span class="nx-feat-arrow-text">Lapor Cepat</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
 
@@ -1435,9 +1555,11 @@
                         <div class="nx-feat-icon-box cyan">
                             <i class="fas fa-building"></i>
                         </div>
-                        <h4>Peminjaman Fasilitas</h4>
-                        <p>Pesan dan pinjam fasilitas umum warga (lapangan, balai warga, tenda) dengan mudah.</p>
-                        <span class="nx-feat-arrow">Cek Jadwal <i class="fas fa-arrow-right"></i></span>
+                        <div class="nx-feat-body">
+                            <h4>Peminjaman Fasilitas</h4>
+                            <p>Pesan dan pinjam fasilitas umum warga (lapangan, balai warga, tenda) dengan mudah.</p>
+                        </div>
+                        <span class="nx-feat-arrow"><span class="nx-feat-arrow-text">Cek Jadwal</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
 
@@ -1447,9 +1569,11 @@
                         <div class="nx-feat-icon-box amber">
                             <i class="fas fa-recycle"></i>
                         </div>
-                        <h4>Bank Sampah &amp; Posyandu</h4>
-                        <p>Program lingkungan berkelanjutan serta pantauan jadwal kesehatan dan imunisasi keluarga.</p>
-                        <span class="nx-feat-arrow">Lihat Program <i class="fas fa-arrow-right"></i></span>
+                        <div class="nx-feat-body">
+                            <h4>Bank Sampah &amp; Posyandu</h4>
+                            <p>Program lingkungan berkelanjutan serta pantauan jadwal kesehatan dan imunisasi keluarga.</p>
+                        </div>
+                        <span class="nx-feat-arrow"><span class="nx-feat-arrow-text">Lihat Program</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
 
@@ -1459,9 +1583,11 @@
                         <div class="nx-feat-icon-box purple">
                             <i class="fas fa-store"></i>
                         </div>
-                        <h4>UMKM &amp; Agenda Warga</h4>
-                        <p>Dukung usaha warga sekitar dan pantau jadwal agenda kegiatan gotong royong RT/RW.</p>
-                        <span class="nx-feat-arrow">Jelajahi UMKM <i class="fas fa-arrow-right"></i></span>
+                        <div class="nx-feat-body">
+                            <h4>UMKM &amp; Agenda Warga</h4>
+                            <p>Dukung usaha warga sekitar dan pantau jadwal agenda kegiatan gotong royong RT/RW.</p>
+                        </div>
+                        <span class="nx-feat-arrow"><span class="nx-feat-arrow-text">Jelajahi UMKM</span> <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
             </div>
@@ -1522,14 +1648,14 @@
                     <!-- Kolom Kanan: Preview Minimalis Gerbang Utama -->
                     <div class="col-lg-5">
                         <div class="nx-gate-preview-box">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill" style="font-size: 0.72rem;">
-                                        <i class="fas fa-signal me-1"></i> ONLINE
-                                    </span>
-                                    <strong class="text-white small">Gerbang Utama RW 018</strong>
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <div style="min-width: 0;">
+                                    <strong class="text-white small d-block text-truncate">Gerbang Utama RW 018</strong>
+                                    <small class="d-block font-monospace" style="font-size: 0.72rem; color: rgba(241, 245, 249, 0.7);">ESP32-GATE-01</small>
                                 </div>
-                                <small class="text-muted font-monospace" style="font-size: 0.70rem;">ESP32-GATE-01</small>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill text-nowrap flex-shrink-0" style="font-size: 0.72rem;">
+                                    <i class="fas fa-signal me-1"></i> ONLINE
+                                </span>
                             </div>
 
                             <!-- Ilustrasi Palang Gerbang -->
@@ -1564,34 +1690,40 @@
                 <p class="nx-section-subtitle">Akses seluruh fasilitas lingkungan dan gerbang otomatis hanya dalam hitungan menit.</p>
             </div>
 
-            <div class="row g-3 g-md-4">
+            <div class="row g-3 g-md-4 nx-steps-grid">
                 <div class="col-12 col-md-4">
                     <div class="nx-step-card">
                         <div class="nx-step-badge">1</div>
-                        <h4 class="fw-bold mb-2" style="font-size: 1.05rem;">Daftar &amp; Verifikasi NIK</h4>
-                        <p class="text-secondary small mb-0">
-                            Registrasi akun warga sesuai nomor RT (006–010) dan data 16 digit NIK resmi untuk verifikasi pengurus.
-                        </p>
+                        <div class="nx-step-body">
+                            <h4 class="fw-bold mb-2" style="font-size: 1.05rem;">Daftar &amp; Verifikasi NIK</h4>
+                            <p class="text-secondary small mb-0">
+                                Registrasi akun warga sesuai nomor RT (006–010) dan data 16 digit NIK resmi untuk verifikasi pengurus.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-4">
                     <div class="nx-step-card">
                         <div class="nx-step-badge">2</div>
-                        <h4 class="fw-bold mb-2" style="font-size: 1.05rem;">Rekam e-KTP / Aktivasi</h4>
-                        <p class="text-secondary small mb-0">
-                            Tautkan chip RFID e-KTP Anda melalui perangkat perekam pengurus RT/RW untuk aktivasi akses kartu.
-                        </p>
+                        <div class="nx-step-body">
+                            <h4 class="fw-bold mb-2" style="font-size: 1.05rem;">Rekam e-KTP / Aktivasi</h4>
+                            <p class="text-secondary small mb-0">
+                                Tautkan chip RFID e-KTP Anda melalui perangkat perekam pengurus RT/RW untuk aktivasi akses kartu.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
                 <div class="col-12 col-md-4">
                     <div class="nx-step-card">
                         <div class="nx-step-badge">3</div>
-                        <h4 class="fw-bold mb-2" style="font-size: 1.05rem;">Akses Layanan &amp; Gerbang</h4>
-                        <p class="text-secondary small mb-0">
-                            Nikmati kemudahan tap e-KTP di gerbang otomatis, bayar iuran transparan, dan buat surat secara digital.
-                        </p>
+                        <div class="nx-step-body">
+                            <h4 class="fw-bold mb-2" style="font-size: 1.05rem;">Akses Layanan &amp; Gerbang</h4>
+                            <p class="text-secondary small mb-0">
+                                Nikmati kemudahan tap e-KTP di gerbang otomatis, bayar iuran transparan, dan buat surat secara digital.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1756,7 +1888,7 @@
                             <div class="nx-footer-mini-info">
                                 <div class="nx-footer-mini-title">Pengaduan Pengurus (Telegram)</div>
                                 <div class="nx-footer-mini-sub">
-                                    <span class="font-monospace">t.me/n••••••</span> &bull; Tersedia langsung setelah login.
+                                    <span class="font-monospace">t.me/n••••••</span> &bull; Aktif setelah login.
                                 </div>
                             </div>
                             <a href="{{ $loginUrl }}" class="nx-footer-badge-portal">
