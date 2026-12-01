@@ -43,7 +43,7 @@
         min-height: 100vh;
         position: relative;
         overflow-x: hidden !important;
-        background: linear-gradient(180deg, #EBF3F8 0%, #F4F8F5 35%, #F8FAF9 100%);
+        background: var(--nx-natural-white);
     }
 
     /* 1. NAVBAR */
@@ -66,23 +66,33 @@
         gap: 16px;
     }
 
-    .nx-brand {
+    .nx-navbar-wrap .nx-brand {
         display: inline-flex;
         align-items: center;
         gap: 12px;
         text-decoration: none;
+        border-bottom: none !important;
+        padding: 0 !important;
+        margin-bottom: 0 !important;
     }
 
     .nx-brand-icon {
         width: 44px;
         height: 44px;
         border-radius: 13px;
-        background: linear-gradient(135deg, #DCEBDD 0%, #B8D8C2 100%);
+        background: linear-gradient(135deg, #DCEBDD 0%, #C2DFCA 100%);
+        border: 1px solid rgba(40, 89, 67, 0.16);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 14px rgba(40, 89, 67, 0.12);
+        box-shadow: 0 4px 12px rgba(40, 89, 67, 0.12);
         flex-shrink: 0;
+    }
+
+    .nx-brand-icon svg {
+        width: 28px;
+        height: 28px;
+        display: block;
     }
 
     .nx-brand-name {
@@ -160,12 +170,42 @@
     /* 2. HERO SECTION */
     .nx-hero-section {
         position: relative;
-        padding: 48px 0 76px;
+        overflow: hidden;
+        padding: 58px 0 136px;
+        min-height: 510px;
+        display: flex;
+        align-items: center;
         background-color: #F1F7F3;
-        background-image: linear-gradient(90deg, rgba(240, 249, 255, 0.96) 0%, rgba(240, 249, 255, 0.85) 44%, rgba(240, 249, 255, 0.3) 72%, rgba(240, 249, 255, 0) 100%), url("{{ asset('images/hero-community.jpg') }}");
+        background-image: linear-gradient(90deg, rgba(240, 249, 255, 0.96) 0%, rgba(240, 249, 255, 0.84) 42%, rgba(240, 249, 255, 0.28) 70%, rgba(240, 249, 255, 0) 100%), url("{{ asset('images/hero-community.jpg') }}");
         background-size: cover;
-        background-position: right bottom;
+        background-position: right center;
         background-repeat: no-repeat;
+    }
+
+    .nx-hero-section > .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    .nx-hero-wave {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        line-height: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .nx-hero-wave svg {
+        display: block;
+        width: 100%;
+        height: 68px;
+    }
+
+    .nx-hero-wave-path {
+        fill: var(--nx-natural-white);
+        transition: fill 0.25s ease;
     }
 
     .nx-welcome-badge {
@@ -258,7 +298,7 @@
 
     /* 3. FLOATING HIGHLIGHT BAR (TANPA JUMLAH POPULASI) */
     .nx-highlight-section {
-        margin-top: -36px;
+        margin-top: -14px;
         position: relative;
         z-index: 10;
         margin-bottom: 48px;
@@ -545,42 +585,232 @@
         color: var(--nx-secondary-text);
     }
 
-    /* 8. FOOTER */
+    /* 8. FOOTER (3 KOLOM MODERN DAY & NIGHT MODE) */
     .nx-footer {
         background: #F1F5F9;
         border-top: 1px solid var(--nx-border);
-        padding: 48px 0 24px;
+        padding: 56px 0 28px;
         margin-top: 64px;
     }
 
-    .nx-footer-col h5 {
-        font-size: 0.88rem;
-        font-weight: 800;
-        color: var(--nx-dark-text);
+    .nx-footer-brand-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
         margin-bottom: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
     }
 
-    .nx-footer-links {
-        list-style: none;
-        padding: 0;
+    .nx-footer-brand-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #DCEBDD 0%, #C2DFCA 100%);
+        border: 1px solid rgba(40, 89, 67, 0.16);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(40, 89, 67, 0.1);
+    }
+
+    .nx-footer-brand-title {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--nx-forest);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
         margin: 0;
     }
 
-    .nx-footer-links li {
-        margin-bottom: 8px;
+    .nx-footer-brand-sub {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #547263;
+        margin: 2px 0 0;
+        line-height: 1.2;
     }
 
-    .nx-footer-links a {
+    .nx-footer-desc {
+        font-size: 0.84rem;
+        line-height: 1.62;
         color: var(--nx-secondary-text);
-        text-decoration: none;
-        font-size: 0.82rem;
-        transition: color 0.15s ease;
+        margin-bottom: 18px;
     }
 
-    .nx-footer-links a:hover {
+    .nx-footer-domain {
         color: var(--nx-forest);
+        font-weight: 700;
+    }
+
+    .nx-footer-portal-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        background: var(--nx-forest);
+        color: #FFFFFF !important;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(40, 89, 67, 0.2);
+    }
+
+    .nx-footer-portal-btn:hover {
+        background: var(--nx-forest-hover);
+        transform: translateY(-1px);
+        color: #FFFFFF !important;
+        box-shadow: 0 6px 16px rgba(40, 89, 67, 0.28);
+    }
+
+    .nx-footer-col h5 {
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--nx-dark-text);
+        margin-bottom: 16px;
+        letter-spacing: -0.01em;
+    }
+
+    .nx-footer-info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .nx-footer-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 0.83rem;
+        line-height: 1.55;
+        color: var(--nx-secondary-text);
+    }
+
+    .nx-footer-info-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--nx-mint-soft);
+        color: var(--nx-forest);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .nx-footer-info-item strong {
+        color: var(--nx-dark-text);
+        font-weight: 700;
+    }
+
+    .nx-footer-support-intro {
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--nx-secondary-text);
+        margin-bottom: 14px;
+    }
+
+    .nx-footer-mini-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nx-footer-mini-card {
+        background: #FFFFFF;
+        border: 1px solid var(--nx-border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nx-footer-mini-card:hover {
+        border-color: rgba(40, 89, 67, 0.35);
+    }
+
+    .nx-footer-mini-info {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .nx-footer-mini-title {
+        font-size: 0.81rem;
+        font-weight: 700;
+        color: var(--nx-dark-text);
+        line-height: 1.3;
+        margin-bottom: 3px;
+    }
+
+    .nx-footer-mini-sub {
+        font-size: 0.72rem;
+        color: var(--nx-secondary-text);
+        line-height: 1.35;
+        word-break: break-word;
+    }
+
+    .nx-footer-badge-112 {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #DC2626;
+        color: #FFFFFF !important;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+        transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .nx-footer-badge-112:hover {
+        background: #B91C1C;
+        transform: translateY(-1px);
+        color: #FFFFFF !important;
+    }
+
+    .nx-footer-badge-portal {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--nx-mint-soft);
+        color: var(--nx-forest) !important;
+        border: 1px solid rgba(40, 89, 67, 0.25);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: all 0.18s ease;
+    }
+
+    .nx-footer-badge-portal:hover {
+        background: var(--nx-forest);
+        color: #FFFFFF !important;
+        border-color: var(--nx-forest);
+    }
+
+    .nx-footer-bottom {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(100, 116, 139, 0.16);
+        text-align: center;
+        font-size: 0.76rem;
+        color: var(--nx-secondary-text);
+        line-height: 1.6;
     }
 
     /* ==========================================================================
@@ -597,15 +827,44 @@
             padding: 10px 0;
         }
 
+        .nx-brand {
+            gap: 9px;
+        }
+
+        .nx-brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+        }
+
+        .nx-brand-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nx-brand-name {
+            font-size: 1.08rem;
+        }
+
+        .nx-brand-tagline {
+            font-size: 0.66rem;
+        }
+
         .nx-nav-pill-bar, .nx-search-box {
             display: none !important;
         }
 
         /* Hero Mobile Proporsional */
         .nx-hero-section {
-            padding: 24px 0 44px;
-            background-position: center bottom;
+            padding: 28px 0 72px;
+            min-height: auto;
+            display: block;
+            background-position: 72% center;
             text-align: center;
+        }
+
+        .nx-hero-wave svg {
+            height: 36px;
         }
 
         .nx-hero-heading {
@@ -636,7 +895,7 @@
 
         /* Floating Highlight Bar: Grid 2x2 */
         .nx-highlight-section {
-            margin-top: -24px;
+            margin-top: -10px;
             margin-bottom: 32px;
         }
 
@@ -730,8 +989,24 @@
 
         /* Footer Mobile */
         .nx-footer {
-            padding: 32px 0 20px;
-            margin-top: 40px;
+            padding: 36px 0 24px;
+            margin-top: 44px;
+        }
+
+        .nx-footer > .container {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+
+        .nx-footer-mini-card {
+            padding: 12px;
+            gap: 10px;
+        }
+
+        .nx-footer-bottom {
+            margin-top: 24px;
+            padding-top: 16px;
+            font-size: 0.72rem;
         }
     }
 
@@ -744,8 +1019,38 @@
     }
 
     html.dark .nx-navbar-wrap {
-        background: rgba(10, 15, 30, 0.92);
-        border-bottom-color: rgba(30, 41, 59, 0.8);
+        background: rgba(10, 15, 30, 0.94);
+        border-bottom-color: rgba(30, 41, 59, 0.45);
+    }
+
+    html.dark .nx-navbar-wrap .nx-brand {
+        border-bottom: none !important;
+        padding: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    html.dark .nx-brand-icon {
+        background: rgba(56, 189, 248, 0.12) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    html.dark .nx-brand-icon .nx-logo-house {
+        stroke: #38BDF8 !important;
+    }
+
+    html.dark .nx-brand-icon .nx-logo-leaf-1 {
+        fill: #10B981 !important;
+        stroke: #059669 !important;
+    }
+
+    html.dark .nx-brand-icon .nx-logo-leaf-2 {
+        fill: #34D399 !important;
+        stroke: #10B981 !important;
+    }
+
+    html.dark .nx-brand-icon .nx-logo-leaf-vein {
+        stroke: #D1FAE5 !important;
     }
 
     html.dark .nx-brand-name { color: #38BDF8 !important; }
@@ -767,7 +1072,14 @@
 
     html.dark .nx-hero-section {
         background-color: #0A0F1E !important;
-        background-image: linear-gradient(90deg, rgba(10, 15, 30, 0.96) 0%, rgba(10, 15, 30, 0.88) 44%, rgba(10, 15, 30, 0.4) 72%, rgba(10, 15, 30, 0.2) 100%), url("{{ asset('images/hero-community.jpg') }}") !important;
+        background-image:
+            linear-gradient(180deg, rgba(10, 15, 30, 1) 0%, rgba(10, 15, 30, 0.65) 9%, rgba(10, 15, 30, 0) 22%),
+            linear-gradient(90deg, rgba(10, 15, 30, 0.97) 0%, rgba(10, 15, 30, 0.88) 40%, rgba(13, 24, 52, 0.58) 68%, rgba(15, 28, 62, 0.44) 100%),
+            url("{{ asset('images/hero-community.jpg') }}") !important;
+    }
+
+    html.dark .nx-hero-wave-path {
+        fill: #0A0F1E !important;
     }
 
     html.dark .nx-hero-heading .line-green { color: #F8FAFC !important; }
@@ -775,9 +1087,17 @@
     html.dark .nx-hero-desc { color: #94A3B8 !important; }
 
     html.dark .nx-btn-outline {
-        background: #131B2E !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1.5px solid rgba(56, 189, 248, 0.65) !important;
+        color: #E0F2FE !important;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    html.dark .nx-btn-outline:hover {
+        background: rgba(56, 189, 248, 0.14) !important;
         border-color: #38BDF8 !important;
-        color: #38BDF8 !important;
+        color: #FFFFFF !important;
     }
 
     html.dark .nx-highlight-card, 
@@ -807,7 +1127,96 @@
 
     html.dark .nx-footer {
         background: #080D1A !important;
-        border-top-color: #1E293B !important;
+        border-top-color: rgba(148, 163, 184, 0.14) !important;
+    }
+
+    html.dark .nx-footer-brand-icon {
+        background: rgba(56, 189, 248, 0.12) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    html.dark .nx-footer-brand-icon .nx-logo-house {
+        stroke: #38BDF8 !important;
+    }
+
+    html.dark .nx-footer-brand-icon .nx-logo-leaf-1 {
+        fill: #10B981 !important;
+        stroke: #059669 !important;
+    }
+
+    html.dark .nx-footer-brand-icon .nx-logo-leaf-2 {
+        fill: #34D399 !important;
+        stroke: #10B981 !important;
+    }
+
+    html.dark .nx-footer-brand-icon .nx-logo-leaf-vein {
+        stroke: #D1FAE5 !important;
+    }
+
+    html.dark .nx-footer-brand-title {
+        color: #F8FAFC !important;
+    }
+
+    html.dark .nx-footer-brand-sub {
+        color: #94A3B8 !important;
+    }
+
+    html.dark .nx-footer-desc,
+    html.dark .nx-footer-info-item,
+    html.dark .nx-footer-support-intro,
+    html.dark .nx-footer-mini-sub,
+    html.dark .nx-footer-bottom {
+        color: #94A3B8 !important;
+    }
+
+    html.dark .nx-footer-domain {
+        color: #38BDF8 !important;
+    }
+
+    html.dark .nx-footer-info-item strong,
+    html.dark .nx-footer-mini-title {
+        color: #F1F5F9 !important;
+    }
+
+    html.dark .nx-footer-info-icon {
+        background: rgba(56, 189, 248, 0.14) !important;
+        color: #38BDF8 !important;
+    }
+
+    html.dark .nx-footer-portal-btn {
+        background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%) !important;
+        box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3) !important;
+    }
+
+    html.dark .nx-footer-portal-btn:hover {
+        background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%) !important;
+    }
+
+    html.dark .nx-footer-mini-card {
+        background: #131B2E !important;
+        border-color: #1E2D4A !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    html.dark .nx-footer-mini-card:hover {
+        border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+
+    html.dark .nx-footer-badge-portal {
+        background: rgba(56, 189, 248, 0.14) !important;
+        color: #38BDF8 !important;
+        border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+
+    html.dark .nx-footer-badge-portal:hover {
+        background: #0284C7 !important;
+        color: #FFFFFF !important;
+        border-color: #0284C7 !important;
+    }
+
+    html.dark .nx-footer-bottom {
+        border-top-color: rgba(148, 163, 184, 0.14) !important;
     }
 </style>
 
@@ -817,9 +1226,18 @@
         <div class="container">
             <div class="nx-navbar-inner">
                 <!-- Brand -->
-                <a href="{{ route('home') }}" class="nx-brand">
-                    <span class="nx-brand-icon">
-                        <i class="fas fa-leaf" style="color: var(--nx-forest); font-size: 1.25rem;"></i>
+                <a href="{{ Route::has('home') ? route('home') : url('/') }}" class="nx-brand">
+                    <span class="nx-brand-icon" aria-hidden="true">
+                        <!-- Ikon Rumah Asli NexaNest (Sama dengan Footer) -->
+                        <svg width="28" height="28" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="nx-logo-house" d="M29 11.5V7C29 6.44772 29.4477 6 30 6H33C33.5523 6 34 6.44772 34 7V16" stroke="#1B4332" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path class="nx-logo-house" d="M7 21L22 8L37 21V36C37 37.1046 36.1046 38 35 38H11C9.89543 38 9 37.1046 9 36V22.5" stroke="#1B4332" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path class="nx-logo-house" d="M19 38V29C19 27.3431 20.3431 26 22 26C23.6569 26 25 27.3431 25 29V38" stroke="#1B4332" stroke-width="2.8" stroke-linecap="round"/>
+                            <path class="nx-logo-leaf-1" d="M10 38C10 38 4 33 3 23C8.2 23 13 28 10 38Z" fill="#40916C" stroke="#1B4332" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path class="nx-logo-leaf-vein" d="M10 38C7.5 32 6 27 3 23" stroke="#DCEBDD" stroke-width="1.2" stroke-linecap="round"/>
+                            <path class="nx-logo-leaf-2" d="M9 37C9 37 3 35.2 1 30.5C5.5 29 9 32.5 9 37Z" fill="#52B788" stroke="#1B4332" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path class="nx-logo-leaf-vein" d="M9 37C6.5 34 4 32.5 1 30.5" stroke="#DCEBDD" stroke-width="1" stroke-linecap="round"/>
+                        </svg>
                     </span>
                     <div>
                         <h1 class="nx-brand-name">NexaNest</h1>
@@ -901,6 +1319,13 @@
                     <!-- Spasi visual untuk ilustrasi jalan hijau hero -->
                 </div>
             </div>
+        </div>
+
+        <!-- Wave Divider Lengkung Halus di Dasar Hero -->
+        <div class="nx-hero-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="nx-hero-wave-path" d="M0,24 C320,82 740,86 1120,42 C1260,26 1365,24 1440,34 L1440,90 L0,90 Z"></path>
+            </svg>
         </div>
     </section>
 
@@ -1225,69 +1650,127 @@
         </div>
     </section>
 
-    <!-- 8. FOOTER MINIMALIS & KONTAK TERSENSOR (PRIVASI) -->
+    <!-- 8. FOOTER 3 KOLOM MODERN & KONTAK TERSENSOR (PRIVASI) -->
+    @php
+        $alamatBalaiRw = 'Balai Warga RW 018, Jl. Braga, Kota Bandung, Jawa Barat';
+        try {
+            $rwProfile = \App\Models\WilayahRw::where('rw_number', '018')->first();
+            if ($rwProfile && !empty(trim((string) $rwProfile->alamat_sekretariat))) {
+                $rawAlamat = trim((string) $rwProfile->alamat_sekretariat);
+                $alamatBalaiRw = stripos($rawAlamat, 'balai warga') === 0
+                    ? $rawAlamat
+                    : 'Balai Warga RW 018, ' . $rawAlamat;
+            }
+        } catch (\Throwable $e) {
+            // Gunakan fallback default jika tabel belum tersedia
+        }
+        $loginUrl = Route::has('login') ? route('login') : url('/login');
+    @endphp
     <footer class="nx-footer">
         <div class="container">
-            <div class="row g-4 mb-4">
-                <div class="col-12 col-md-4">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <span class="nx-brand-icon" style="width: 36px; height: 36px; border-radius: 10px;">
-                            <i class="fas fa-leaf" style="color: var(--nx-forest); font-size: 1rem;"></i>
+            <div class="row g-4 g-lg-5 align-items-start">
+                <!-- KOLOM 1 (KIRI): Identitas & Akses Cepat -->
+                <div class="col-12 col-lg-4">
+                    <a href="{{ Route::has('home') ? route('home') : url('/') }}" class="nx-footer-brand-wrap">
+                        <span class="nx-footer-brand-icon" aria-hidden="true">
+                            <!-- Ikon Rumah Asli NexaNest (Atap Pelana + Cerobong + Pintu Lengkung + 2 Daun) -->
+                            <svg width="30" height="30" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path class="nx-logo-house" d="M29 11.5V7C29 6.44772 29.4477 6 30 6H33C33.5523 6 34 6.44772 34 7V16" stroke="#1B4332" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path class="nx-logo-house" d="M7 21L22 8L37 21V36C37 37.1046 36.1046 38 35 38H11C9.89543 38 9 37.1046 9 36V22.5" stroke="#1B4332" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path class="nx-logo-house" d="M19 38V29C19 27.3431 20.3431 26 22 26C23.6569 26 25 27.3431 25 29V38" stroke="#1B4332" stroke-width="2.8" stroke-linecap="round"/>
+                                <path class="nx-logo-leaf-1" d="M10 38C10 38 4 33 3 23C8.2 23 13 28 10 38Z" fill="#40916C" stroke="#1B4332" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path class="nx-logo-leaf-vein" d="M10 38C7.5 32 6 27 3 23" stroke="#DCEBDD" stroke-width="1.2" stroke-linecap="round"/>
+                                <path class="nx-logo-leaf-2" d="M9 37C9 37 3 35.2 1 30.5C5.5 29 9 32.5 9 37Z" fill="#52B788" stroke="#1B4332" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path class="nx-logo-leaf-vein" d="M9 37C6.5 34 4 32.5 1 30.5" stroke="#DCEBDD" stroke-width="1" stroke-linecap="round"/>
+                            </svg>
                         </span>
-                        <strong class="fs-5 fw-bold" style="color: var(--nx-forest);">NexaNest</strong>
-                    </div>
-                    <p class="text-secondary small mb-2" style="line-height: 1.5;">
-                        Platform Smart &amp; Green Community terpadu untuk lingkungan rukun, asri, transparan, dan berdaya saing digital.
+                        <div>
+                            <div class="nx-footer-brand-title">NexaNest</div>
+                            <div class="nx-footer-brand-sub">Smart &amp; Green Community</div>
+                        </div>
+                    </a>
+
+                    <p class="nx-footer-desc">
+                        NexaNest — Sistem Tata Kelola &amp; Pelayanan Warga Terpadu RW 018. Menghadirkan lingkungan rukun warga yang modern, transparan, aman, dan berdaya saing di <span class="nx-footer-domain">mynexanest.mehape.com</span>.
                     </p>
-                    <small class="text-muted d-block" style="font-size: 0.72rem;">
-                        Wilayah Operasional RW 018 (RT 006, RT 007, RT 008, RT 009, RT 010)
-                    </small>
+
+                    <a href="{{ $loginUrl }}" class="nx-footer-portal-btn">
+                        <i class="fas fa-lock"></i>
+                        <span>Portal Masuk Warga</span>
+                    </a>
                 </div>
 
-                <div class="col-6 col-md-2 nx-footer-col">
-                    <h5>Layanan</h5>
-                    <ul class="nx-footer-links">
-                        <li><a href="{{ route('login') }}">Iuran &amp; Kas RW</a></li>
-                        <li><a href="{{ route('login') }}">Surat Pengantar</a></li>
-                        <li><a href="{{ route('login') }}">Lapor Fasilitas QR</a></li>
-                        <li><a href="{{ route('login') }}">Peminjaman Aset</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-6 col-md-3 nx-footer-col">
-                    <h5>Sistem &amp; IoT</h5>
-                    <ul class="nx-footer-links">
-                        <li><a href="#keamanan">Smart Gate RFID</a></li>
-                        <li><a href="#keamanan">Geofencing GPS</a></li>
-                        <li><a href="{{ route('login') }}">Pusat Kendali IoT</a></li>
-                        <li><a href="{{ route('login') }}">Audit Log Sistem</a></li>
-                    </ul>
-                </div>
-
-                <!-- Kontak Tersensor Demi Privasi -->
-                <div class="col-12 col-md-3 nx-footer-col">
-                    <h5>Contact / Support</h5>
-                    <div class="p-3 rounded-3 border" style="background: rgba(255,255,255,0.7); border-color: var(--nx-border) !important;">
-                        <div class="d-flex align-items-center gap-2 mb-1.5">
-                            <i class="fab fa-telegram text-primary"></i>
-                            <span class="small fw-bold">Telegram Pengurus:</span>
+                <!-- KOLOM 2 (TENGAH): Sekretariat & Balai RW -->
+                <div class="col-12 col-lg-4 nx-footer-col">
+                    <h5>Sekretariat &amp; Balai RW</h5>
+                    <div class="nx-footer-info-list">
+                        <div class="nx-footer-info-item">
+                            <span class="nx-footer-info-icon" aria-hidden="true">
+                                <i class="fas fa-location-dot"></i>
+                            </span>
+                            <div>{{ $alamatBalaiRw }}</div>
                         </div>
-                        <div class="font-monospace text-muted small mb-2">
-                            t.me/n••••••
+
+                        <div class="nx-footer-info-item">
+                            <span class="nx-footer-info-icon" aria-hidden="true">
+                                <i class="fas fa-clock"></i>
+                            </span>
+                            <div>
+                                <strong class="d-block mb-1">Pelayanan Pengurus:</strong>
+                                <div>Senin – Jumat: 08.00 – 16.00 WIB</div>
+                                <div>Sabtu: 08.00 – 12.00 WIB (Minggu Libur)</div>
+                            </div>
                         </div>
-                        <a href="{{ route('login') }}" class="btn btn-xs btn-outline-primary d-inline-flex align-items-center gap-1 w-100 justify-content-center py-1.5 mb-1.5" style="border-radius: 8px; font-size: 0.75rem;">
-                            <i class="fas fa-lock"></i>
-                            <span>Login untuk Hubungi Admin</span>
-                        </a>
-                        <small class="text-muted d-block" style="font-size: 0.68rem; line-height: 1.3;">
-                            *Tautan langsung layanan pengaduan otomatis aktif di pojok kanan bawah setelah masuk.
-                        </small>
+
+                        <div class="nx-footer-info-item">
+                            <span class="nx-footer-info-icon" aria-hidden="true">
+                                <i class="fas fa-building"></i>
+                            </span>
+                            <div>Menaungi 5 Rukun Tetangga (RT 006 – RT 010)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOLOM 3 (KANAN): Kontak Darurat & Dukungan -->
+                <div class="col-12 col-lg-4 nx-footer-col">
+                    <h5>Kontak Darurat &amp; Dukungan</h5>
+                    <p class="nx-footer-support-intro">
+                        Hubungi layanan darurat atau akses kanal pengaduan resmi pengurus wilayah:
+                    </p>
+
+                    <div class="nx-footer-mini-stack">
+                        <!-- Kartu 1: Layanan Darurat 112 -->
+                        <div class="nx-footer-mini-card">
+                            <div class="nx-footer-mini-info">
+                                <div class="nx-footer-mini-title">Layanan Darurat (112) (Polisi / Medis / Damkar)</div>
+                                <div class="nx-footer-mini-sub">Layanan Panggilan Darurat Bebas Pulsa 24 Jam.</div>
+                            </div>
+                            <a href="tel:112" class="nx-footer-badge-112" aria-label="Panggil Layanan Darurat 112">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>112</span>
+                            </a>
+                        </div>
+
+                        <!-- Kartu 2: Pengaduan Pengurus (Telegram Tersensor) -->
+                        <div class="nx-footer-mini-card">
+                            <div class="nx-footer-mini-info">
+                                <div class="nx-footer-mini-title">Pengaduan Pengurus (Telegram)</div>
+                                <div class="nx-footer-mini-sub">
+                                    <span class="font-monospace">t.me/n••••••</span> &bull; Tersedia langsung setelah login.
+                                </div>
+                            </div>
+                            <a href="{{ $loginUrl }}" class="nx-footer-badge-portal">
+                                <i class="fas fa-right-to-bracket"></i>
+                                <span>Masuk</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="pt-3 border-top text-center text-secondary small" style="border-color: var(--nx-border) !important; font-size: 0.75rem;">
-                &copy; {{ date('Y') }} NexaNest Community. Dikembangkan untuk kemaslahatan warga RW 018.
+            <!-- BARIS BAWAH (COPYRIGHT) -->
+            <div class="nx-footer-bottom">
+                &copy; {{ date('Y') }} NexaNest &bull; Smart &amp; Green Community &bull; mynexanest.mehape.com &bull; Wilayah Operasional RW 018 (RT 006 – RT 010). Seluruh hak cipta dilindungi.
             </div>
         </div>
     </footer>
