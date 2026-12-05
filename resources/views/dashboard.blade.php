@@ -748,12 +748,91 @@
     }
 
     .nx-stat-value {
-        font-size: 1.35rem;
+        font-size: clamp(1.02rem, 1.45vw, 1.4rem);
         font-weight: 800;
         color: var(--nx-text);
         line-height: 1.2;
         margin-bottom: 2px;
-        word-break: break-word;
+        white-space: nowrap;
+        letter-spacing: -0.02em;
+    }
+
+    /* 4 Kotak Ringkasan Keuangan: Tinggi Seragam (4 Kolom Desktop, 2x2 Mobile) */
+    .nx-fin-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .nx-fin-summary-box {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 12px;
+        height: 100%;
+        min-width: 0;
+    }
+
+    .nx-fin-summary-label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--nx-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 4px;
+    }
+
+    .nx-fin-summary-val {
+        font-weight: 800;
+        font-size: clamp(0.76rem, 0.95vw, 0.88rem);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Mini-Widget Smart Gate & RFID di Bawah Status Layanan */
+    .nx-smartgate-mini {
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #F3F8F5 0%, #EAF3EE 100%);
+        border: 1px solid #CFE3D5;
+    }
+
+    html.dark .nx-smartgate-mini {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(23, 37, 84, 0.55) 100%) !important;
+        border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    }
+
+    .nx-smartgate-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 12px 0;
+    }
+
+    .nx-smartgate-metric-box {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(40, 89, 67, 0.12);
+    }
+
+    html.dark .nx-smartgate-metric-box {
+        background: rgba(15, 23, 42, 0.72) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    @media (max-width: 768px) {
+        .nx-fin-summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     .nx-stat-label {
@@ -1986,45 +2065,37 @@
                             </div>
                         </div>
 
-                        <!-- Ringkasan Total Pemasukan & Pengeluaran -->
-                        <div class="row g-2 mb-3">
-                            <div class="col-6 col-sm-3">
-                                <div class="p-2 px-2.5 rounded-3" style="background: var(--nx-mint-soft); border: 1px solid var(--nx-border);">
-                                    <small class="d-block text-muted" style="font-size: 0.68rem;">Total Pemasukan</small>
-                                    <span class="fw-bold" style="color: var(--nx-forest); font-size: 0.88rem;">
-                                        +Rp {{ number_format($pemasukan, 0, ',', '.') }}
-                                    </span>
-                                </div>
+                        <!-- Ringkasan Total Pemasukan & Pengeluaran (4 Kotak Tinggi Seragam) -->
+                        <div class="nx-fin-summary-grid">
+                            <div class="nx-fin-summary-box" style="background: var(--nx-mint-soft); border: 1px solid var(--nx-border);">
+                                <small class="nx-fin-summary-label">Total Pemasukan</small>
+                                <span class="nx-fin-summary-val" style="color: var(--nx-forest);" title="+Rp {{ number_format($pemasukan, 0, ',', '.') }}">
+                                    +Rp {{ number_format($pemasukan, 0, ',', '.') }}
+                                </span>
                             </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="p-2 px-2.5 rounded-3" style="background: var(--nx-powder-soft); border: 1px solid #D5E5F2;">
-                                    <small class="d-block text-muted" style="font-size: 0.68rem;">Total Pengeluaran</small>
-                                    <span class="fw-bold nx-stat-expense-val" style="color: #2B5F8E; font-size: 0.88rem;">
-                                        -Rp {{ number_format($pengeluaran, 0, ',', '.') }}
-                                    </span>
-                                </div>
+                            <div class="nx-fin-summary-box" style="background: var(--nx-powder-soft); border: 1px solid #D5E5F2;">
+                                <small class="nx-fin-summary-label">Total Pengeluaran</small>
+                                <span class="nx-fin-summary-val nx-stat-expense-val" style="color: #2B5F8E;" title="-Rp {{ number_format($pengeluaran, 0, ',', '.') }}">
+                                    -Rp {{ number_format($pengeluaran, 0, ',', '.') }}
+                                </span>
                             </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="p-2 px-2.5 rounded-3" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
-                                    <small class="d-block text-muted" style="font-size: 0.68rem;">Bulan Berjalan</small>
-                                    <span class="fw-bold" style="color: var(--nx-text); font-size: 0.82rem;">
-                                        <span class="text-success">+{{ number_format(($pemasukanBulanIni ?? 0)/1000000, 1) }}Jt</span> / <span class="text-danger">-{{ number_format(($pengeluaranBulanIni ?? 0)/1000000, 1) }}Jt</span>
-                                    </span>
-                                </div>
+                            <div class="nx-fin-summary-box" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
+                                <small class="nx-fin-summary-label">Bulan Berjalan</small>
+                                <span class="nx-fin-summary-val" style="color: var(--nx-text);">
+                                    <span class="text-success">+{{ number_format(($pemasukanBulanIni ?? 0)/1000000, 1, ',', '.') }}Jt</span> / <span class="text-danger">-{{ number_format(($pengeluaranBulanIni ?? 0)/1000000, 1, ',', '.') }}Jt</span>
+                                </span>
                             </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="p-2 px-2.5 rounded-3" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
-                                    <small class="d-block text-muted" style="font-size: 0.68rem;">
-                                        {{ $isWarga ? 'Status Bulan Ini' : 'Kepatuhan KK' }}
-                                    </small>
-                                    <span class="fw-bold" style="color: var(--nx-text); font-size: 0.88rem;">
-                                        @if($isWarga)
-                                            {{ ($wargaStatusTagihan ?? '') === 'Lunas' ? 'Lunas ✓' : 'Belum Bayar' }}
-                                        @else
-                                            {{ $paidThisMonth }}/{{ $totalKKForReminder }} KK Lunas
-                                        @endif
-                                    </span>
-                                </div>
+                            <div class="nx-fin-summary-box" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
+                                <small class="nx-fin-summary-label">
+                                    {{ $isWarga ? 'Status Bulan Ini' : 'Kepatuhan KK' }}
+                                </small>
+                                <span class="nx-fin-summary-val" style="color: var(--nx-text);">
+                                    @if($isWarga)
+                                        {{ ($wargaStatusTagihan ?? '') === 'Lunas' ? 'Lunas ✓' : 'Belum Bayar' }}
+                                    @else
+                                        {{ $paidThisMonth }}/{{ $totalKKForReminder }} KK Lunas
+                                    @endif
+                                </span>
                             </div>
                         </div>
 
@@ -2061,7 +2132,7 @@
                                 </div>
                                 <p class="mb-0 text-muted" style="font-size: 0.78rem;">
                                     @if($latestPosyandu)
-                                        {{ \Carbon\Carbon::parse($latestPosyandu->tanggal)->translatedFormat('l, d F Y') }} • {{ $latestPosyandu->lokasi ?? 'Balai Warga RW 018' }}
+                                        {{ \Carbon\Carbon::parse($latestPosyandu->tanggal)->locale('id')->translatedFormat('l, d F Y') }} • {{ $latestPosyandu->lokasi ?? 'Balai Warga RW 018' }}
                                     @else
                                         Pantau jadwal kegiatan kesehatan &amp; kerja bakti warga secara berkala.
                                     @endif
@@ -2077,7 +2148,7 @@
                             <div class="flex-grow-1">
                                 <div class="d-flex justify-content-between align-items-start gap-2">
                                     <h6 class="fw-bold mb-1" style="font-size: 0.9rem;">
-                                        Informasi Iuran Bulan {{ \Carbon\Carbon::now()->translatedFormat('F Y') }}
+                                        Informasi Iuran Bulan {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('F Y') }}
                                     </h6>
                                     <span class="nx-category-pill nx-badge-info">Informasi</span>
                                 </div>
@@ -2158,7 +2229,8 @@
 
                         @if($latestPosyandu)
                             @php
-                                $eventDate = \Carbon\Carbon::parse($latestPosyandu->tanggal);
+                                $eventDate = \Carbon\Carbon::parse($latestPosyandu->tanggal)->locale('id');
+                                $isPastEvent = $eventDate->lt(\Carbon\Carbon::today());
                             @endphp
                             <div class="nx-event-box mb-3">
                                 <div class="nx-date-badge">
@@ -2166,14 +2238,20 @@
                                     <span class="month">{{ $eventDate->translatedFormat('M') }}</span>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <span class="badge rounded-pill mb-1" style="background: var(--nx-forest); color: #fff; font-size: 0.65rem;">
-                                        Terjadwal
-                                    </span>
+                                    @if($isPastEvent)
+                                        <span class="badge rounded-pill mb-1" style="background: rgba(100, 116, 139, 0.22); color: var(--nx-text); font-size: 0.65rem;">
+                                            <i class="fas fa-check-circle me-1 text-secondary"></i>Selesai
+                                        </span>
+                                    @else
+                                        <span class="badge rounded-pill mb-1" style="background: var(--nx-forest); color: #fff; font-size: 0.65rem;">
+                                            Terjadwal
+                                        </span>
+                                    @endif
                                     <h5 class="fw-bold mb-1" style="font-size: 1rem; color: var(--nx-text);">
                                         {{ $latestPosyandu->nama }}
                                     </h5>
                                     <div class="text-muted" style="font-size: 0.78rem;">
-                                        <div><i class="far fa-clock me-1 text-success"></i>08.00 WIB - Selesai</div>
+                                        <div><i class="far fa-calendar me-1 text-success"></i>{{ $eventDate->translatedFormat('l, d F Y') }} &bull; 08.00 WIB</div>
                                         <div><i class="fas fa-location-dot me-1 text-success"></i>{{ $latestPosyandu->lokasi ?? 'Lingkungan RW 018' }}</div>
                                     </div>
                                 </div>
@@ -2186,17 +2264,26 @@
                             @if($upcomingPosyandus->count() > 1)
                                 <div class="d-flex flex-column gap-2">
                                     @foreach($upcomingPosyandus->skip(1) as $item)
-                                        <div class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <i class="fas fa-calendar-day text-success"></i>
-                                                <div>
-                                                    <div class="fw-bold" style="font-size: 0.82rem;">{{ $item->nama }}</div>
-                                                    <small class="text-muted" style="font-size: 0.72rem;">{{ $item->lokasi ?? 'RW 018' }}</small>
+                                        @php
+                                            $itemDate = \Carbon\Carbon::parse($item->tanggal)->locale('id');
+                                            $isItemPast = $itemDate->lt(\Carbon\Carbon::today());
+                                        @endphp
+                                        <div class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 gap-2" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
+                                            <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+                                                <i class="fas fa-calendar-day {{ $isItemPast ? 'text-secondary' : 'text-success' }}"></i>
+                                                <div style="min-width: 0;">
+                                                    <div class="fw-bold text-truncate" style="font-size: 0.82rem;">{{ $item->nama }}</div>
+                                                    <small class="text-muted d-block text-truncate" style="font-size: 0.72rem;">{{ $item->lokasi ?? 'RW 018' }}</small>
                                                 </div>
                                             </div>
-                                            <span class="badge rounded-pill" style="background: var(--nx-mint); color: var(--nx-forest); font-size: 0.72rem;">
-                                                {{ \Carbon\Carbon::parse($item->tanggal)->translatedFormat('d M Y') }}
-                                            </span>
+                                            <div class="d-flex align-items-center gap-1.5 flex-shrink-0">
+                                                @if($isItemPast)
+                                                    <span class="badge rounded-pill" style="background: rgba(100, 116, 139, 0.16); color: var(--nx-muted); font-size: 0.66rem;">Selesai</span>
+                                                @endif
+                                                <span class="badge rounded-pill" style="background: var(--nx-mint); color: var(--nx-forest); font-size: 0.72rem;">
+                                                    {{ $itemDate->translatedFormat('d M Y') }}
+                                                </span>
+                                            </div>
                                         </div>
                                     @endforeach
                                 </div>
@@ -2292,6 +2379,57 @@
                                 </a>
                             </div>
                         </div>
+
+                        <!-- MINI-WIDGET SMART GATE & RFID RW 018 (Menyeimbangkan Tinggi Kartu) -->
+                        @php
+                            $sgName = $smartGateSummary['gate_name'] ?? 'Gerbang Utama RW 018';
+                            $sgActive = $smartGateSummary['is_active'] ?? true;
+                            $sgTapsToday = (int) ($smartGateSummary['taps_today'] ?? 0);
+                            $sgCards = (int) ($smartGateSummary['registered_cards'] ?? 0);
+                            $sgUrl = Route::has('smart_gate.index') ? route('smart_gate.index') : url('/smart-gate');
+                        @endphp
+                        <div class="nx-smartgate-mini">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+                                    <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 34px; height: 34px; background: var(--nx-forest); color: #FFFFFF;">
+                                        <i class="fas fa-torii-gate"></i>
+                                    </span>
+                                    <div style="min-width: 0;">
+                                        <div class="fw-bold small text-truncate" style="color: var(--nx-text);">
+                                            Monitoring Smart Gate &amp; RFID RW 018
+                                        </div>
+                                        <small class="text-muted d-block text-truncate" style="font-size: 0.72rem;">
+                                            {{ $sgName }}
+                                        </small>
+                                    </div>
+                                </div>
+                                <span class="badge rounded-pill px-2.5 py-1 fw-bold flex-shrink-0"
+                                      style="font-size: 0.68rem; background: {{ $sgActive ? 'rgba(16, 185, 129, 0.16)' : 'rgba(239, 68, 68, 0.16)' }}; color: {{ $sgActive ? '#059669' : '#DC2626' }};">
+                                    <i class="fas fa-signal me-1"></i>{{ $sgActive ? 'ONLINE' : 'OFFLINE' }}
+                                </span>
+                            </div>
+
+                            <div class="nx-smartgate-metrics">
+                                <div class="nx-smartgate-metric-box">
+                                    <small class="text-muted d-block" style="font-size: 0.7rem;">Tap e-KTP Hari Ini</small>
+                                    <div class="fw-bold" style="font-size: 1.05rem; color: var(--nx-text);">
+                                        {{ number_format($sgTapsToday, 0, ',', '.') }} <small class="fw-semibold text-muted" style="font-size: 0.72rem;">Aktivitas</small>
+                                    </div>
+                                </div>
+                                <div class="nx-smartgate-metric-box">
+                                    <small class="text-muted d-block" style="font-size: 0.7rem;">Kartu RFID Terdaftar</small>
+                                    <div class="fw-bold" style="font-size: 1.05rem; color: var(--nx-forest);">
+                                        {{ number_format($sgCards, 0, ',', '.') }} <small class="fw-semibold text-muted" style="font-size: 0.72rem;">e-KTP</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <a href="{{ $sgUrl }}" class="nx-link-more fw-bold" style="font-size: 0.78rem;">
+                                    Buka Live Monitoring &rarr;
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2339,6 +2477,11 @@
                     </div>
 
                     <div class="col-12 col-xl-4">
+                        @php
+                            $genderTotalRw = (int) $maleCount + (int) $femaleCount;
+                            $malePctRw = $genderTotalRw > 0 ? round(($maleCount / $genderTotalRw) * 100, 1) : 0;
+                            $femalePctRw = $genderTotalRw > 0 ? round(($femaleCount / $genderTotalRw) * 100, 1) : 0;
+                        @endphp
                         <div class="nx-card">
                             <div class="nx-card-header">
                                 <h3 class="nx-card-title">
@@ -2346,20 +2489,30 @@
                                     Demografi Gender Warga
                                 </h3>
                             </div>
-                            <div class="d-flex align-items-center justify-content-around py-2">
-                                <div style="width: 125px; height: 125px;">
+                            <div class="d-flex align-items-center justify-content-around gap-3 py-2">
+                                <div class="position-relative flex-shrink-0" style="width: 132px; height: 132px;">
                                     <canvas id="genderChart"></canvas>
+                                    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;">
+                                        <span class="fw-bold" style="font-size: 1.15rem; line-height: 1.1; color: var(--nx-text);">{{ number_format($genderTotalRw, 0, ',', '.') }}</span>
+                                        <small class="text-muted" style="font-size: 0.65rem; font-weight: 600;">Total Jiwa</small>
+                                    </div>
                                 </div>
                                 <div>
-                                    <div class="mb-2">
+                                    <div class="mb-2.5">
                                         <span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:#3D8B63;"></span>
                                         <small class="text-muted">Laki-laki</small>
-                                        <div class="fw-bold fs-5">{{ $maleCount }} Jiwa</div>
+                                        <div class="d-flex align-items-baseline gap-1.5">
+                                            <span class="fw-bold fs-5">{{ number_format($maleCount, 0, ',', '.') }} Jiwa</span>
+                                            <span class="badge rounded-pill" style="background: rgba(61, 139, 99, 0.14); color: #3D8B63; font-size: 0.7rem;">{{ number_format($malePctRw, 1, ',', '.') }}%</span>
+                                        </div>
                                     </div>
                                     <div>
                                         <span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:#6AA6D8;"></span>
                                         <small class="text-muted">Perempuan</small>
-                                        <div class="fw-bold fs-5">{{ $femaleCount }} Jiwa</div>
+                                        <div class="d-flex align-items-baseline gap-1.5">
+                                            <span class="fw-bold fs-5">{{ number_format($femaleCount, 0, ',', '.') }} Jiwa</span>
+                                            <span class="badge rounded-pill" style="background: rgba(106, 166, 216, 0.16); color: #3B82F6; font-size: 0.7rem;">{{ number_format($femalePctRw, 1, ',', '.') }}%</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2479,6 +2632,11 @@
                     </div>
 
                     <div class="col-12 col-xl-4">
+                        @php
+                            $genderTotalRt = (int) $maleCount + (int) $femaleCount;
+                            $malePctRt = $genderTotalRt > 0 ? round(($maleCount / $genderTotalRt) * 100, 1) : 0;
+                            $femalePctRt = $genderTotalRt > 0 ? round(($femaleCount / $genderTotalRt) * 100, 1) : 0;
+                        @endphp
                         <div class="nx-card">
                             <div class="nx-card-header">
                                 <h3 class="nx-card-title">
@@ -2486,18 +2644,28 @@
                                     Gender Warga RT {{ $user->rt_number }}
                                 </h3>
                             </div>
-                            <div class="d-flex align-items-center justify-content-around py-1">
-                                <div style="width: 110px; height: 110px;">
+                            <div class="d-flex align-items-center justify-content-around gap-3 py-1">
+                                <div class="position-relative flex-shrink-0" style="width: 120px; height: 120px;">
                                     <canvas id="genderChart"></canvas>
+                                    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;">
+                                        <span class="fw-bold" style="font-size: 1.05rem; line-height: 1.1; color: var(--nx-text);">{{ number_format($genderTotalRt, 0, ',', '.') }}</span>
+                                        <small class="text-muted" style="font-size: 0.62rem; font-weight: 600;">Total Jiwa</small>
+                                    </div>
                                 </div>
                                 <div>
                                     <div class="mb-2">
-                                        <small class="text-muted">Laki-laki:</small>
-                                        <strong class="d-block">{{ $maleCount }} Jiwa</strong>
+                                        <small class="text-muted d-block">Laki-laki</small>
+                                        <div class="d-flex align-items-baseline gap-1.5">
+                                            <strong>{{ number_format($maleCount, 0, ',', '.') }} Jiwa</strong>
+                                            <span class="badge rounded-pill" style="background: rgba(61, 139, 99, 0.14); color: #3D8B63; font-size: 0.68rem;">{{ number_format($malePctRt, 1, ',', '.') }}%</span>
+                                        </div>
                                     </div>
                                     <div>
-                                        <small class="text-muted">Perempuan:</small>
-                                        <strong class="d-block">{{ $femaleCount }} Jiwa</strong>
+                                        <small class="text-muted d-block">Perempuan</small>
+                                        <div class="d-flex align-items-baseline gap-1.5">
+                                            <strong>{{ number_format($femaleCount, 0, ',', '.') }} Jiwa</strong>
+                                            <span class="badge rounded-pill" style="background: rgba(106, 166, 216, 0.16); color: #3B82F6; font-size: 0.68rem;">{{ number_format($femalePctRt, 1, ',', '.') }}%</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

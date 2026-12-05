@@ -312,7 +312,7 @@
                 </div>
             @endif
             <div class="col-md-2 col-6">
-                <select name="kategori" class="form-select form-select-sm" onchange="this.form.submit()">
+                <select name="kategori" class="form-select form-select-sm" style="padding-right: 34px;" onchange="this.form.submit()">
                     <option value="">-- Semua Kategori --</option>
                     @foreach($kategoris as $kOpt)
                         <option value="{{ $kOpt->kode }}" {{ request('kategori') == $kOpt->kode ? 'selected' : '' }}>{{ $kOpt->nama_kategori }}</option>
@@ -320,7 +320,7 @@
                 </select>
             </div>
             <div class="col-md-2 col-6">
-                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                <select name="status" class="form-select form-select-sm" style="padding-right: 34px;" onchange="this.form.submit()">
                     <option value="">-- Semua Status --</option>
                     <option value="diterima" {{ request('status') == 'diterima' ? 'selected' : '' }}>Diterima</option>
                     <option value="menunggu" {{ request('status') == 'menunggu' ? 'selected' : '' }}>Menunggu Konfirmasi</option>
@@ -394,7 +394,24 @@
                             </td>
                             <td class="pe-3 text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <button type="button" class="btn btn-outline-secondary btn-detail-setoran" data-id="{{ $s->id }}" title="Lihat Detail Transaksi">
+                                    <button type="button"
+                                            class="btn btn-outline-secondary btn-detail-setoran"
+                                            data-id="{{ $s->id }}"
+                                            data-notx="{{ $s->nomor_transaksi }}"
+                                            data-tanggal="{{ $s->tanggal_setor ? \Carbon\Carbon::parse($s->tanggal_setor)->locale('id')->translatedFormat('d F Y') : '-' }}"
+                                            data-penyetor="{{ $s->nama_penyetor }}"
+                                            data-rt="{{ $s->rt_number }}"
+                                            data-petugas="{{ $s->petugas ?: ($s->verifier->name ?? 'Pengurus Bank Sampah') }}"
+                                            data-kategori="{{ $s->kategoriDetail->nama_kategori ?? ucfirst($s->kategori) }}"
+                                            data-berat="{{ number_format((float) $s->berat_kg, 1, ',', '.') }} {{ $s->satuan ?: 'Kg' }}"
+                                            data-harga="Rp {{ number_format((float) $s->harga_per_satuan, 0, ',', '.') }} / {{ $s->satuan ?: 'Kg' }}"
+                                            data-total="Rp {{ number_format((float) $s->nilai_rupiah, 0, ',', '.') }}"
+                                            data-status="{{ $s->status }}"
+                                            data-catatan="{{ $s->catatan ?: '-' }}"
+                                            data-alasan="{{ $s->alasan_penolakan ?: '' }}"
+                                            data-foto="{{ $s->foto_dokumentasi ? asset('storage/' . $s->foto_dokumentasi) : '' }}"
+                                            title="Lihat Detail Transaksi"
+                                            aria-label="Lihat Detail Transaksi">
                                         <i class="fas fa-eye"></i>
                                     </button>
                                     @if(!$isWarga && $s->status === 'menunggu')
@@ -946,6 +963,94 @@
     </div>
 </div>
 
+<!-- 4b. MODAL DETAIL TRANSAKSI SETORAN SAMPAH (TERSEDIA UNTUK WARGA & ADMIN) -->
+<div class="modal fade" id="modalDetailSetoran" tabindex="-1" aria-labelledby="detailSetoranLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold d-inline-flex align-items-center gap-2" id="detailSetoranLabel" style="font-size: 1rem; color: var(--nx-forest);">
+                    <i class="fas fa-receipt"></i>
+                    <span>Detail Transaksi Setoran</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Header Nilai & Status -->
+                <div class="p-3 rounded-3 mb-3 border d-flex justify-content-between align-items-center gap-2" style="background: var(--nx-bg); border-color: var(--nx-border) !important;">
+                    <div>
+                        <small class="text-muted d-block font-monospace" id="detSetoranNoTx" style="font-size: 0.74rem;">-</small>
+                        <div class="fw-bold fs-4 text-success" id="detSetoranTotal">Rp 0</div>
+                    </div>
+                    <span class="badge rounded-pill px-3 py-1.5 fw-bold" id="detSetoranStatusBadge">-</span>
+                </div>
+
+                <!-- Grid Informasi Lengkap -->
+                <div class="row g-2.5 small mb-3">
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 border h-100" style="border-color: var(--nx-border) !important;">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">Tanggal Setor</span>
+                            <strong id="detSetoranTanggal" style="color: var(--nx-text);">-</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 border h-100" style="border-color: var(--nx-border) !important;">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">Kategori Sampah</span>
+                            <strong id="detSetoranKategori" style="color: var(--nx-text);">-</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 border h-100" style="border-color: var(--nx-border) !important;">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">Penyetor &amp; Wilayah</span>
+                            <strong id="detSetoranPenyetor" style="color: var(--nx-text);">-</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 border h-100" style="border-color: var(--nx-border) !important;">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">Petugas Pencatat</span>
+                            <strong id="detSetoranPetugas" style="color: var(--nx-text);">-</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 border h-100" style="border-color: var(--nx-border) !important;">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">Berat / Volume</span>
+                            <strong id="detSetoranBerat" style="color: var(--nx-text);">-</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-2.5 rounded-3 border h-100" style="border-color: var(--nx-border) !important;">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">Harga Satuan</span>
+                            <strong id="detSetoranHarga" style="color: var(--nx-text);">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Catatan -->
+                <div class="p-2.5 rounded-3 border small mb-3" style="background: var(--nx-bg); border-color: var(--nx-border) !important;">
+                    <span class="text-muted d-block mb-1" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">Catatan</span>
+                    <div id="detSetoranCatatan" style="color: var(--nx-text);">-</div>
+                </div>
+
+                <!-- Alasan Penolakan (Jika Ditolak) -->
+                <div class="p-2.5 rounded-3 border small mb-3 d-none" id="detSetoranAlasanBox" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3) !important;">
+                    <span class="text-danger d-block mb-1 fw-bold" style="font-size: 0.72rem;"><i class="fas fa-circle-exclamation me-1"></i>Alasan Penolakan</span>
+                    <div id="detSetoranAlasan" class="text-danger">-</div>
+                </div>
+
+                <!-- Foto Dokumentasi (Jika Ada) -->
+                <div class="d-none" id="detSetoranFotoBox">
+                    <span class="text-muted d-block mb-1.5 small fw-bold" style="font-size: 0.72rem;">Foto Dokumentasi Setoran</span>
+                    <div class="rounded-3 overflow-hidden border" style="border-color: var(--nx-border) !important;">
+                        <img src="" alt="Bukti Setoran Sampah" id="detSetoranFotoImg" class="w-100" style="max-height: 220px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn btn-secondary btn-sm px-4 fw-semibold" style="border-radius: 10px;" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @if($isAdminRw)
 <!-- 5. MODAL TAMBAH KATEGORI SAMPAH (ADMIN RW) -->
 <div class="modal fade" id="modalTambahKategori" tabindex="-1" aria-hidden="true">
@@ -1317,7 +1422,56 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('bacaJudulModal').textContent = this.getAttribute('data-judul');
             document.getElementById('bacaKategoriBadge').textContent = this.getAttribute('data-kategori');
             document.getElementById('bacaIsiContent').textContent = this.getAttribute('data-isi');
-            new bootstrap.Modal(document.getElementById('modalBacaEdukasi')).show();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalBacaEdukasi')).show();
+        });
+    });
+
+    // 4b. Detail Transaksi Setoran Modal (Warga & Admin via data-* aman)
+    document.querySelectorAll('.btn-detail-setoran').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const d = this.dataset;
+            document.getElementById('detSetoranNoTx').textContent = d.notx || '-';
+            document.getElementById('detSetoranTotal').textContent = d.total || 'Rp 0';
+            document.getElementById('detSetoranTanggal').textContent = d.tanggal || '-';
+            document.getElementById('detSetoranKategori').textContent = d.kategori || '-';
+            document.getElementById('detSetoranPenyetor').textContent = (d.penyetor || '-') + (d.rt ? ' (RT ' + d.rt + ')' : '');
+            document.getElementById('detSetoranPetugas').textContent = d.petugas || '-';
+            document.getElementById('detSetoranBerat').textContent = d.berat || '-';
+            document.getElementById('detSetoranHarga').textContent = d.harga || '-';
+            document.getElementById('detSetoranCatatan').textContent = d.catatan || '-';
+
+            const statusBadge = document.getElementById('detSetoranStatusBadge');
+            const st = (d.status || '').toLowerCase();
+            if (st === 'diterima') {
+                statusBadge.textContent = 'Diterima';
+                statusBadge.className = 'badge rounded-pill px-3 py-1.5 fw-bold bg-success text-white';
+            } else if (st === 'ditolak') {
+                statusBadge.textContent = 'Ditolak';
+                statusBadge.className = 'badge rounded-pill px-3 py-1.5 fw-bold bg-danger text-white';
+            } else {
+                statusBadge.textContent = 'Menunggu Konfirmasi';
+                statusBadge.className = 'badge rounded-pill px-3 py-1.5 fw-bold bg-warning text-dark';
+            }
+
+            const alasanBox = document.getElementById('detSetoranAlasanBox');
+            if (d.alasan && d.alasan.trim() !== '') {
+                document.getElementById('detSetoranAlasan').textContent = d.alasan;
+                alasanBox.classList.remove('d-none');
+            } else {
+                alasanBox.classList.add('d-none');
+            }
+
+            const fotoBox = document.getElementById('detSetoranFotoBox');
+            const fotoImg = document.getElementById('detSetoranFotoImg');
+            if (d.foto && d.foto.trim() !== '') {
+                fotoImg.src = d.foto;
+                fotoBox.classList.remove('d-none');
+            } else {
+                fotoImg.src = '';
+                fotoBox.classList.add('d-none');
+            }
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDetailSetoran')).show();
         });
     });
 

@@ -65,22 +65,23 @@
     <div class="container-fluid d-flex flex-wrap flex-lg-nowrap align-items-center justify-content-between gap-2 px-1">
         
         <!-- SISI KIRI: INDIKATOR SWITCHER + KONTEKS + BADGE SIMULASI + MODE + TOOLTIP INFO -->
-        <div class="d-flex align-items-center flex-nowrap gap-2 overflow-hidden">
+        <div class="d-flex align-items-center flex-wrap gap-2" style="min-width: 0;">
             <!-- Crown Badge (Super Admin Switcher) -->
-            <span class="badge badge-gold d-inline-flex align-items-center gap-1.5 px-2.5 py-1 fw-bold shadow-sm flex-shrink-0" style="font-size: 0.76rem; border-radius: 8px;">
+            <span class="badge badge-gold d-inline-flex align-items-center gap-1.5 px-2.5 py-1 fw-bold shadow-sm flex-shrink-0 text-nowrap" style="font-size: 0.76rem; border-radius: 8px;">
                 <i class="fas fa-crown"></i>
-                <span>Super Admin Switcher</span>
+                <span class="d-none d-sm-inline">Super Admin Switcher</span>
+                <span class="d-sm-none">Switcher</span>
             </span>
 
             <!-- Konteks Aktif Pill -->
-            <div class="d-flex align-items-center gap-1.5 flex-nowrap flex-shrink-0">
-                <span class="text-white-50 small d-none d-md-inline" style="font-size: 0.74rem;">Konteks:</span>
-                <span class="badge badge-context fw-bold px-2 py-1 rounded shadow-sm flex-shrink-0" style="font-size: 0.78rem;">
+            <div class="d-flex align-items-center gap-1.5 flex-wrap">
+                <span class="text-white-50 small d-none d-md-inline text-nowrap" style="font-size: 0.74rem;">Konteks:</span>
+                <span class="badge badge-context fw-bold px-2 py-1 rounded shadow-sm flex-shrink-0 text-nowrap" style="font-size: 0.78rem;">
                     {{ $roleTitle }}
                 </span>
 
                 @if(!empty($targetUserName))
-                    <span class="badge badge-simulasi px-2 py-1 fw-bold text-truncate flex-shrink-0" style="font-size: 0.74rem; max-width: 200px;" title="Akun Sasaran: {{ $targetUserName }} ({{ $roleTitle }})">
+                    <span class="badge badge-simulasi px-2 py-1 fw-bold text-truncate flex-shrink-0" style="font-size: 0.74rem; max-width: 190px;" title="Akun Sasaran: {{ $targetUserName }} ({{ $roleTitle }})">
                         <i class="fas fa-user-check me-1"></i>{{ $targetUserName }}
                     </span>
                 @endif
@@ -88,17 +89,17 @@
 
             <!-- Mode Badge (PREVIEW vs OPERATIONAL) -->
             @if($isReadOnly)
-                <span class="badge badge-preview px-2.5 py-1 fw-bold shadow-sm flex-shrink-0" style="font-size: 0.74rem;" title="Mode Preview aktif: Seluruh mutasi data diproteksi backend">
+                <span class="badge badge-preview px-2.5 py-1 fw-bold shadow-sm flex-shrink-0 text-nowrap" style="font-size: 0.74rem;" title="Mode Preview aktif: Seluruh mutasi data diproteksi backend">
                     <i class="fas fa-eye me-1"></i> PREVIEW MODE
                 </span>
             @else
-                <span class="badge badge-operational px-2.5 py-1 fw-bold shadow-sm flex-shrink-0" style="font-size: 0.74rem;" title="Mode Operasional aktif: Dapat melakukan tindakan sesuai peran">
+                <span class="badge badge-operational px-2.5 py-1 fw-bold shadow-sm flex-shrink-0 text-nowrap" style="font-size: 0.74rem;" title="Mode Operasional aktif: Dapat melakukan tindakan sesuai peran">
                     <i class="fas fa-bolt me-1"></i> OPERATIONAL MODE
                 </span>
             @endif
 
-            <!-- Info Tooltip Ringkas (Aktor audit tetap Super Admin) -->
-            <span class="badge d-none d-xl-inline-flex align-items-center gap-1 py-1 px-2 text-white-50 border border-white-50 flex-shrink-0" style="background: rgba(0,0,0,0.25); font-size: 0.70rem; cursor: help;" title="Aktor audit tetap Super Admin · Role asli di database tidak berubah">
+            <!-- Info Tooltip Ringkas (Aktor audit tetap Super Admin — anti terpotong) -->
+            <span class="badge d-none d-lg-inline-flex align-items-center gap-1 py-1 px-2 text-white border border-white-50 flex-shrink-0 text-nowrap" style="background: rgba(0,0,0,0.3); font-size: 0.70rem; cursor: help;" title="Aktor audit tetap Super Admin · Role asli di database tidak berubah">
                 <i class="fas fa-shield-alt text-warning"></i>
                 <span>Audit: Super Admin</span>
             </span>

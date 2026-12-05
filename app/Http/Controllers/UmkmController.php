@@ -129,7 +129,8 @@ class UmkmController extends Controller
         $totalUlasan = UmkmUlasan::where('is_hidden', false)->count();
 
         // Featured recommendation items (verified with highest rating)
-        $featuredItems = Umkm::where('status_verifikasi', 'terverifikasi')
+        $featuredItems = Umkm::with('produks')
+            ->where('status_verifikasi', 'terverifikasi')
             ->orderBy('rating_avg', 'desc')
             ->orderBy('rating_count', 'desc')
             ->take(5)

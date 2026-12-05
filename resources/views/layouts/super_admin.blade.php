@@ -612,7 +612,7 @@
                 box-sizing: border-box;
             }
             .sa-main {
-                padding-bottom: 84px !important;
+                padding: 16px 16px 92px !important;
                 overflow-x: hidden;
                 max-width: 100vw;
             }

@@ -500,9 +500,99 @@
 <!-- 3. TAB PENGELOLAAN PENGADUAN WARGA (CARD LIST, MULTI-RT & REAL CITIZEN)  -->
 <!-- ========================================================================= -->
 @if($activeTab === 'pengaduan')
+    <style>
+        /* Perapian Filter Bar & Kontras Badge Status Pengaduan di Night Mode */
+        .nx-pengaduan-filter-btn {
+            white-space: nowrap !important;
+            height: 42px !important;
+            padding: 0 18px !important;
+            align-self: flex-end !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
+        }
+
+        .nx-pengaduan-filter-form .form-control,
+        .nx-pengaduan-filter-form .form-select,
+        .nx-pengaduan-filter-form .input-group-text {
+            min-height: 42px;
+        }
+
+        html.dark .nx-pengaduan-status-badge.status-proses,
+        html.dark .nx-pengaduan-status-badge.status-sedang_diproses {
+            background: rgba(59, 130, 246, 0.18) !important;
+            color: #93C5FD !important;
+            border: 1px solid rgba(59, 130, 246, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-status-badge.status-menunggu,
+        html.dark .nx-pengaduan-status-badge.status-pending {
+            background: rgba(245, 158, 11, 0.18) !important;
+            color: #FCD34D !important;
+            border: 1px solid rgba(245, 158, 11, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-status-badge.status-diverifikasi {
+            background: rgba(14, 165, 233, 0.18) !important;
+            color: #7DD3FC !important;
+            border: 1px solid rgba(14, 165, 233, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-status-badge.status-ditugaskan {
+            background: rgba(99, 102, 241, 0.18) !important;
+            color: #A5B4FC !important;
+            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-status-badge.status-selesai {
+            background: rgba(16, 185, 129, 0.18) !important;
+            color: #6EE7B7 !important;
+            border: 1px solid rgba(16, 185, 129, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-status-badge.status-ditolak {
+            background: rgba(239, 68, 68, 0.18) !important;
+            color: #FCA5A5 !important;
+            border: 1px solid rgba(239, 68, 68, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-priority-badge.priority-darurat {
+            background: rgba(239, 68, 68, 0.18) !important;
+            color: #FCA5A5 !important;
+            border: 1px solid rgba(239, 68, 68, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-priority-badge.priority-tinggi {
+            background: rgba(249, 115, 22, 0.18) !important;
+            color: #FDBA74 !important;
+            border: 1px solid rgba(249, 115, 22, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-priority-badge.priority-sedang {
+            background: rgba(245, 158, 11, 0.18) !important;
+            color: #FCD34D !important;
+            border: 1px solid rgba(245, 158, 11, 0.35) !important;
+        }
+
+        html.dark .nx-pengaduan-priority-badge.priority-rendah {
+            background: rgba(148, 163, 184, 0.16) !important;
+            color: #CBD5E1 !important;
+            border: 1px solid rgba(148, 163, 184, 0.3) !important;
+        }
+
+        html.dark .nx-pengaduan-cat-badge {
+            background: rgba(15, 23, 42, 0.7) !important;
+            color: #E2E8F0 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+    </style>
+
     <!-- FILTER BAR PENGADUAN -->
     <div class="card p-3.5 mb-4 border-0 shadow-sm">
-        <form method="GET" action="{{ route('pengaduan.index') }}" class="row g-2.5 align-items-end">
+        <form method="GET" action="{{ route('pengaduan.index') }}" class="row g-2.5 align-items-end nx-pengaduan-filter-form">
             <input type="hidden" name="tab" value="pengaduan">
 
             <div class="col-lg-3 col-md-4">
@@ -564,9 +654,10 @@
                 </select>
             </div>
 
-            <div class="col-lg-1 col-md-2 text-end">
-                <button type="submit" class="btn btn-sm btn-primary w-100">
-                    <i class="fas fa-search me-1"></i> Filter
+            <div class="col-lg-auto col-md-auto col-12 d-flex align-items-end">
+                <button type="submit" class="btn btn-sm btn-primary w-100 nx-pengaduan-filter-btn">
+                    <i class="fas fa-search"></i>
+                    <span>Filter</span>
                 </button>
             </div>
         </form>
@@ -597,7 +688,7 @@
                                 <span class="badge rounded-pill font-monospace px-2.5 py-1" style="background: var(--nx-bg); color: var(--nx-forest); border: 1px solid var(--nx-border); font-size: 0.78rem;">
                                     <i class="fas fa-hashtag me-1"></i>{{ $p->nomor_pengaduan ?: 'PGD-' . $p->id }}
                                 </span>
-                                <span class="badge rounded-pill px-2.5 py-1" style="background: {{ $pBadge['bg'] }}; color: {{ $pBadge['color'] }}; font-size: 0.75rem; font-weight: 700;">
+                                <span class="badge rounded-pill px-2.5 py-1 nx-pengaduan-priority-badge priority-{{ strtolower($p->priority ?? 'sedang') }}" style="background: {{ $pBadge['bg'] }}; color: {{ $pBadge['color'] }}; font-size: 0.75rem; font-weight: 700;">
                                     <i class="fas fa-flag me-1"></i>Prioritas: {{ $pBadge['label'] }}
                                 </span>
                                 @if($overdue)
@@ -619,8 +710,8 @@
                         </div>
 
                         <!-- Status Badge & Tindak Lanjut Button -->
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge rounded-pill px-3 py-1.5 fw-bold" style="background: {{ $sBadge['bg'] }}; color: {{ $sBadge['color'] }}; font-size: 0.82rem;">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="badge rounded-pill px-3 py-1.5 fw-bold nx-pengaduan-status-badge status-{{ strtolower($p->status) }}" style="background: {{ $sBadge['bg'] }}; color: {{ $sBadge['color'] }}; font-size: 0.82rem;">
                                 <i class="fas {{ $sBadge['icon'] }} me-1"></i> {{ strtoupper($p->status_label) }}
                             </span>
                             <a href="{{ route('pengaduan.show', $p->id) }}" class="btn btn-sm btn-primary px-3 py-1.5">
@@ -637,7 +728,7 @@
                     <!-- Info Aset & Lokasi Terkait -->
                     <div class="p-3 rounded-3 d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: var(--nx-bg); border: 1px solid var(--nx-border);">
                         <div class="d-flex align-items-center gap-2 flex-wrap small">
-                            <span class="badge rounded-pill px-2.5 py-1" style="background: #FFFFFF; color: var(--nx-text); border: 1px solid var(--nx-border);">
+                            <span class="badge rounded-pill px-2.5 py-1 nx-pengaduan-cat-badge" style="background: #FFFFFF; color: var(--nx-text); border: 1px solid var(--nx-border);">
                                 <i class="fas fa-tag text-primary me-1"></i>{{ $p->category }}
                             </span>
                             @if($p->aset)

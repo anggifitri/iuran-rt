@@ -22,6 +22,7 @@ class DashboardController extends Controller
 {
     public function index(?Request $request = null)
     {
+        Carbon::setLocale('id');
         $request = $request ?: request();
         $user = Auth::user();
 
@@ -447,13 +448,48 @@ class DashboardController extends Controller
                 ->first();
         }
 
-        // Jadwal Posyandu / Kegiatan Mendatang (dari tabel posyandus & pengumumans)
+        // Jadwal Posyandu / Kegiatan Mendatang (prioritaskan tanggal >= hari ini, fallback ke kegiatan selesai terbaru)
         try {
-            $latestPosyandu = Posyandu::orderBy('tanggal', 'desc')->first();
-            $upcomingPosyandus = Posyandu::orderBy('tanggal', 'desc')->take(3)->get();
+            $todayDate = Carbon::today()->toDateString();
+            $futurePosyandus = Posyandu::whereDate('tanggal', '>=', $todayDate)
+                ->orderBy('tanggal', 'asc')
+                ->take(3)
+                ->get();
+
+            if ($futurePosyandus->count() < 3) {
+                $pastPosyandus = Posyandu::whereDate('tanggal', '<', $todayDate)
+                    ->orderBy('tanggal', 'desc')
+                    ->take(3 - $futurePosyandus->count())
+                    ->get();
+                $upcomingPosyandus = $futurePosyandus->concat($pastPosyandus);
+            } else {
+                $upcomingPosyandus = $futurePosyandus;
+            }
+            $latestPosyandu = $upcomingPosyandus->first();
         } catch (\Exception $e) {
             $latestPosyandu = null;
             $upcomingPosyandus = collect();
+        }
+
+        // Ringkasan Smart Gate & RFID untuk mini-widget Status Layanan RW 018
+        $smartGateSummary = [
+            'gate_name' => 'Gerbang Utama RW 018',
+            'is_active' => true,
+            'taps_today' => 0,
+            'registered_cards' => 0,
+        ];
+        try {
+            $iotSetting = \App\Models\IotSetting::first();
+            if ($iotSetting) {
+                $smartGateSummary['gate_name'] = $iotSetting->gate_name ?: 'Gerbang Utama RW 018';
+                $smartGateSummary['is_active'] = (bool) $iotSetting->is_active;
+            }
+            $smartGateSummary['taps_today'] = \App\Models\RfidLog::whereDate('created_at', Carbon::today())->count();
+            $smartGateSummary['registered_cards'] = Warga::whereNotNull('rfid_uid')
+                ->where('rfid_uid', '!=', '')
+                ->count();
+        } catch (\Throwable $e) {
+            // Aman jika tabel IoT belum diinisialisasi
         }
 
         try {
@@ -618,6 +654,7 @@ class DashboardController extends Controller
             'wargaLastPayment',
             'latestPosyandu',
             'upcomingPosyandus',
+            'smartGateSummary',
             'pengumumans',
             'featuredUmkm',
             'rtSummaries',

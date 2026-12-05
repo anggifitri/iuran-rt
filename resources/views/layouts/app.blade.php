@@ -1317,8 +1317,7 @@
                 max-width: 100vw;
             }
             .nx-main {
-                padding: 12px !important;
-                padding-bottom: 84px !important;
+                padding: 16px 16px 92px !important;
                 overflow-x: hidden;
                 max-width: 100vw;
             }

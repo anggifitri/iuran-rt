@@ -3,10 +3,103 @@
 @section('title', $umkm->nama . ' — Direktori UMKM NexaNest')
 
 @section('content')
+<style>
+    /* Konsistensi Gap Ikon-Teks & Tema Tab Detail UMKM (Day & Night Mode) */
+    .umkm-btn-flex,
+    #umkmTab .nav-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    #umkmTab {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+    }
+
+    #umkmTab::-webkit-scrollbar {
+        display: none;
+    }
+
+    #umkmTab .nav-link {
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        white-space: nowrap;
+        color: #475569;
+        background: var(--nx-white, #FFFFFF);
+        border: 1px solid var(--nx-border, #E2E8F0);
+        transition: all 0.2s ease;
+    }
+
+    #umkmTab .nav-link:hover {
+        color: var(--nx-forest, #285943);
+        border-color: rgba(40, 89, 67, 0.35);
+    }
+
+    #umkmTab .nav-link.active {
+        background: var(--nx-forest, #285943) !important;
+        border-color: var(--nx-forest, #285943) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 4px 12px rgba(40, 89, 67, 0.22);
+    }
+
+    #umkmTab .nav-link .badge {
+        background: rgba(15, 23, 42, 0.08);
+        color: #334155;
+        font-size: 0.72rem;
+    }
+
+    #umkmTab .nav-link.active .badge {
+        background: rgba(255, 255, 255, 0.22) !important;
+        color: #FFFFFF !important;
+    }
+
+    html.dark #umkmTab .nav-link {
+        background: #11192E !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        color: #CBD5E1 !important;
+    }
+
+    html.dark #umkmTab .nav-link:hover {
+        border-color: rgba(56, 189, 248, 0.4) !important;
+        color: #F8FAFC !important;
+    }
+
+    html.dark #umkmTab .nav-link.active {
+        background: #172554 !important;
+        border-color: #38BDF8 !important;
+        color: #F8FAFC !important;
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
+    }
+
+    html.dark #umkmTab .nav-link .badge {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #E2E8F0 !important;
+    }
+
+    .umkm-menu-price {
+        color: var(--nx-forest, #285943);
+        font-size: 0.95rem;
+        font-weight: 800;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    html.dark .umkm-menu-price {
+        color: #38BDF8 !important;
+    }
+</style>
+
 <!-- BREADCRUMB & BACK BUTTON -->
 <div class="mb-3">
-    <a href="{{ route('umkm.index') }}" class="btn btn-sm btn-outline-secondary px-3 py-1.5" style="border-radius: 8px; font-weight: 600; font-size: 0.82rem;">
-        <i class="fas fa-arrow-left me-1.5"></i>Kembali ke Direktori UMKM
+    <a href="{{ route('umkm.index') }}" class="btn btn-sm btn-outline-secondary px-3 py-1.5 umkm-btn-flex" style="border-radius: 8px; font-weight: 600; font-size: 0.82rem;">
+        <i class="fas fa-arrow-left"></i>
+        <span>Kembali ke Direktori UMKM</span>
     </a>
 </div>
 
@@ -30,41 +123,58 @@
 @endphp
 <div class="card overflow-hidden mb-4 shadow-xs" style="border-radius: 16px; border: 1px solid var(--nx-border); background: #ffffff;">
     <!-- Banner Cover -->
-    <div class="position-relative" style="height: 240px; background: url('{{ $coverSrc }}') center/cover no-repeat;">
-        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(38,52,73,0.75) 100%);"></div>
+    <div class="position-relative" style="height: 248px; background: url('{{ $coverSrc }}') center/cover no-repeat;">
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.48) 50%, rgba(15, 23, 42, 0.12) 100%);"></div>
         
-        <!-- Top Controls: RT, Verification, Favorite, Share -->
+        <!-- Top Controls: Favorite & Share -->
         <div class="position-absolute top-0 end-0 m-3 d-flex gap-2 align-items-center">
             @if(Auth::check())
                 <form action="{{ route('umkm.toggle_favorit', $umkm->id) }}" method="POST" class="d-inline">
                     @csrf
-                    <button type="submit" class="btn btn-sm rounded-pill px-3 py-1.5 shadow-sm fw-bold" style="background: rgba(255,255,255,0.95); border: none; font-size: 0.78rem;">
-                        <i class="fas fa-heart {{ $umkm->is_favorited ? 'text-danger' : 'text-muted' }} me-1"></i>
-                        {{ $umkm->is_favorited ? 'Disimpan di Favorit' : 'Simpan Favorit' }}
+                    <button type="submit" class="btn btn-sm rounded-pill px-3 py-1.5 shadow-sm fw-bold umkm-btn-flex" style="background: rgba(255,255,255,0.95); color: #0F172A; border: none; font-size: 0.78rem;">
+                        <i class="fas fa-heart {{ $umkm->is_favorited ? 'text-danger' : 'text-secondary' }}"></i>
+                        <span>{{ $umkm->is_favorited ? 'Disimpan di Favorit' : 'Simpan Favorit' }}</span>
                     </button>
                 </form>
             @endif
 
-            <button type="button" class="btn btn-sm rounded-pill px-3 py-1.5 shadow-sm fw-bold" style="background: rgba(255,255,255,0.95); border: none; font-size: 0.78rem;" onclick="copyShareUrl()">
-                <i class="fas fa-share-nodes text-primary me-1"></i>Bagikan
+            <button type="button" class="btn btn-sm rounded-pill px-3 py-1.5 shadow-sm fw-bold umkm-btn-flex" style="background: rgba(255,255,255,0.95); color: #0F172A; border: none; font-size: 0.78rem;" onclick="copyShareUrl()">
+                <i class="fas fa-share-nodes text-primary"></i>
+                <span>Bagikan</span>
             </button>
         </div>
 
         <!-- Store Info Overlay (Bottom) -->
-        <div class="position-absolute bottom-0 start-0 p-4 text-white w-100">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-1.5">
-                <span class="badge rounded-pill px-2.5 py-1" style="background: var(--nx-mint); color: var(--nx-forest); font-weight: 700; font-size: 0.72rem;">
+        <div class="position-absolute bottom-0 start-0 p-4 w-100">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge rounded-pill px-2.5 py-1" style="background: rgba(255, 255, 255, 0.92); color: #1E4633; font-weight: 700; font-size: 0.72rem;">
                     {{ $umkm->kategori }}
                 </span>
-                <span class="badge rounded-pill px-2.5 py-1" style="background: rgba(255,255,255,0.25); color: #fff; font-weight: 700; font-size: 0.72rem; backdrop-filter: blur(4px);">
+                <span class="badge rounded-pill px-2.5 py-1" style="background: rgba(15, 23, 42, 0.65); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.22); font-weight: 700; font-size: 0.72rem; backdrop-filter: blur(6px);">
                     RT {{ $umkm->rt_number }} RW 018
                 </span>
-                {!! $umkm->status_badge !!}
+                @if($umkm->status_verifikasi === 'terverifikasi')
+                    <span class="badge rounded-pill px-2.5 py-1 umkm-btn-flex" style="background: #10B981; color: #FFFFFF; font-weight: 700; font-size: 0.72rem; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);">
+                        <i class="fas fa-certificate"></i>
+                        <span>Terverifikasi RW 018</span>
+                    </span>
+                @elseif($umkm->status_verifikasi === 'ditolak')
+                    <span class="badge rounded-pill px-2.5 py-1 umkm-btn-flex" style="background: #EF4444; color: #FFFFFF; font-weight: 700; font-size: 0.72rem;">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Verifikasi Ditolak</span>
+                    </span>
+                @else
+                    <span class="badge rounded-pill px-2.5 py-1 umkm-btn-flex" style="background: #F59E0B; color: #0F172A; font-weight: 700; font-size: 0.72rem;">
+                        <i class="fas fa-clock"></i>
+                        <span>Menunggu Verifikasi</span>
+                    </span>
+                @endif
             </div>
-            <h1 class="fw-bold mb-1 text-white" style="font-size: 1.7rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">{{ $umkm->nama }}</h1>
-            <p class="mb-0 text-white-50 small">
-                <i class="fas fa-user-tie me-1 text-white"></i>Pemilik: <strong>{{ $umkm->pemilik }}</strong> · 
-                <i class="fas fa-location-dot ms-2 me-1 text-white"></i>{{ $umkm->alamat }}
+            <h1 class="fw-bold mb-1" style="font-size: clamp(1.3rem, 2.6vw, 1.75rem); color: #FFFFFF !important; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);">{{ $umkm->nama }}</h1>
+            <p class="mb-0 small d-flex flex-wrap align-items-center gap-2" style="color: #E2E8F0 !important; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);">
+                <span class="d-inline-flex align-items-center gap-1"><i class="fas fa-user-tie text-white"></i>Pemilik: <strong style="color: #FFFFFF;">{{ $umkm->pemilik }}</strong></span>
+                <span>&middot;</span>
+                <span class="d-inline-flex align-items-center gap-1"><i class="fas fa-location-dot text-white"></i>{{ $umkm->alamat }}</span>
             </p>
         </div>
     </div>
@@ -95,8 +205,9 @@
             @if($isAdmin)
                 <!-- Verifikasi Dropdown for Admin -->
                 <div class="dropdown">
-                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle px-3 py-2 fw-bold" type="button" data-bs-toggle="dropdown" style="border-radius: 10px;">
-                        <i class="fas fa-shield-check me-1"></i>Verifikasi Usaha
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle px-3 py-2 fw-bold umkm-btn-flex" type="button" data-bs-toggle="dropdown" style="border-radius: 10px;">
+                        <i class="fas fa-shield-check"></i>
+                        <span>Verifikasi Usaha</span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="border-radius: 10px; font-size: 0.85rem;">
                         <li><h6 class="dropdown-header small fw-bold text-uppercase">Status Verifikasi RT/RW</h6></li>
@@ -132,42 +243,49 @@
             @endif
 
             @if($isOwner || $isAdmin)
-                <button type="button" class="btn btn-sm btn-outline-primary px-3 py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#modalEditUmkm" style="border-radius: 10px;">
-                    <i class="fas fa-pen-to-square me-1"></i>Edit Profil
+                <button type="button" class="btn btn-sm btn-outline-primary px-3 py-2 fw-bold umkm-btn-flex" data-bs-toggle="modal" data-bs-target="#modalEditUmkm" style="border-radius: 10px;">
+                    <i class="fas fa-pen-to-square"></i>
+                    <span>Edit Profil</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary px-3 py-2 fw-bold umkm-btn-flex" style="border-radius: 10px;" onclick="const kt = document.getElementById('kelola-tab'); if (kt) { bootstrap.Tab.getOrCreateInstance(kt).show(); document.getElementById('umkmTabContent')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }">
+                    <i class="fas fa-sliders"></i>
+                    <span>Dashboard Pengelola</span>
                 </button>
             @endif
 
-            <a href="{{ $whatsappUrl }}" target="_blank" class="btn btn-sm btn-success px-4 py-2 fw-bold shadow-xs" style="border-radius: 10px; background: #25D366; border-color: #25D366;">
-                <i class="fab fa-whatsapp fa-lg me-1.5"></i>Hubungi Penjual
+            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success px-4 py-2 fw-bold shadow-xs umkm-btn-flex" style="border-radius: 10px; background: #25D366; border-color: #25D366;">
+                <i class="fab fa-whatsapp fa-lg"></i>
+                <span>Hubungi Penjual</span>
             </a>
         </div>
     </div>
 </div>
 
-<!-- NAV TABS UTAMA: PRODUK, ULASAN, DAN KELOLA USAHA -->
+<!-- NAV TABS UTAMA: RINGKAS 1 BARIS TANPA NOMOR -->
 <ul class="nav nav-pills mb-4 gap-2" id="umkmTab" role="tablist">
     <li class="nav-item" role="presentation">
-        <button class="nav-link active px-3.5 py-2 fw-bold" id="produk-tab" data-bs-toggle="pill" data-bs-target="#tab-produk" type="button" role="tab" style="border-radius: 10px; font-size: 0.88rem;">
-            <i class="fas fa-box-open me-1.5"></i>1. Katalog Produk &amp; Layanan
-            <span class="badge rounded-pill bg-white text-dark ms-1.5 px-2" style="font-size: 0.72rem;">{{ $umkm->produks->count() }}</span>
+        <button class="nav-link active px-3.5 py-2" id="produk-tab" data-bs-toggle="pill" data-bs-target="#tab-produk" type="button" role="tab">
+            <i class="fas fa-box-open"></i>
+            <span>Katalog Produk &amp; Layanan</span>
+            <span class="badge rounded-pill px-2">{{ $umkm->produks->count() }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link px-3.5 py-2 fw-bold" id="ulasan-tab" data-bs-toggle="pill" data-bs-target="#tab-ulasan" type="button" role="tab" style="border-radius: 10px; font-size: 0.88rem;">
-            <i class="fas fa-comments me-1.5"></i>2. Rating &amp; Ulasan Pembeli
-            <span class="badge rounded-pill bg-white text-dark ms-1.5 px-2" style="font-size: 0.72rem;">{{ $totalReviewCount }}</span>
+        <button class="nav-link px-3.5 py-2" id="ulasan-tab" data-bs-toggle="pill" data-bs-target="#tab-ulasan" type="button" role="tab">
+            <i class="fas fa-comments"></i>
+            <span>Rating &amp; Ulasan Pembeli</span>
+            <span class="badge rounded-pill px-2">{{ $totalReviewCount }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link px-3.5 py-2 fw-bold" id="profil-tab" data-bs-toggle="pill" data-bs-target="#tab-profil" type="button" role="tab" style="border-radius: 10px; font-size: 0.88rem;">
-            <i class="fas fa-circle-info me-1.5"></i>3. Profil &amp; Galeri Usaha
+        <button class="nav-link px-3.5 py-2" id="profil-tab" data-bs-toggle="pill" data-bs-target="#tab-profil" type="button" role="tab">
+            <i class="fas fa-circle-info"></i>
+            <span>Profil &amp; Galeri Usaha</span>
         </button>
     </li>
     @if($isOwner || $isAdmin)
-    <li class="nav-item ms-auto" role="presentation">
-        <button class="nav-link px-3.5 py-2 fw-bold btn-outline-primary" id="kelola-tab" data-bs-toggle="pill" data-bs-target="#tab-kelola" type="button" role="tab" style="border-radius: 10px; font-size: 0.88rem; background: var(--nx-powder); color: #1E4B6D;">
-            <i class="fas fa-sliders me-1.5"></i>Dashboard Pengelola
-        </button>
+    <li class="nav-item d-none" role="presentation">
+        <button class="nav-link" id="kelola-tab" data-bs-toggle="pill" data-bs-target="#tab-kelola" type="button" role="tab">Dashboard Pengelola</button>
     </li>
     @endif
 </ul>
@@ -185,8 +303,9 @@
                 </div>
                 @if($isOwner || $isAdmin)
                 <div>
-                    <button type="button" class="btn btn-sm btn-primary px-3 py-1.5 fw-bold" data-bs-toggle="modal" data-bs-target="#modalTambahProduk" style="border-radius: 8px;">
-                        <i class="fas fa-plus me-1.5"></i>Tambah Produk Baru
+                    <button type="button" class="btn btn-sm btn-primary px-3 py-1.5 fw-bold umkm-btn-flex" data-bs-toggle="modal" data-bs-target="#modalTambahProduk" style="border-radius: 8px;">
+                        <i class="fas fa-plus"></i>
+                        <span>Tambah Produk Baru</span>
                     </button>
                 </div>
                 @endif
@@ -212,10 +331,10 @@
                                 </div>
 
                                 <!-- Info Produk -->
-                                <div class="flex-grow-1">
-                                    <div class="d-flex justify-content-between align-items-start mb-1">
-                                        <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem;">{{ $produk->nama_produk }}</h6>
-                                        <span class="fw-bold" style="color: var(--nx-forest); font-size: 0.95rem;">
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <div class="d-flex justify-content-between align-items-start mb-1" style="gap: 12px;">
+                                        <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; line-height: 1.3; min-width: 0;">{{ $produk->nama_produk }}</h6>
+                                        <span class="umkm-menu-price">
                                             {{ $produk->harga_formatted }}
                                         </span>
                                     </div>
@@ -224,7 +343,7 @@
                                     </p>
 
                                     <!-- Actions -->
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex justify-content-between align-items-center gap-2">
                                         <span class="badge rounded-pill px-2 py-0.5" style="background: {{ $produk->is_tersedia ? 'var(--nx-mint-soft)' : '#F3F4F6' }}; color: {{ $produk->is_tersedia ? 'var(--nx-forest)' : '#6B7280' }}; font-size: 0.68rem; font-weight: 700;">
                                             {{ $produk->is_tersedia ? 'Tersedia' : 'Stok Habis' }}
                                         </span>
@@ -244,8 +363,9 @@
                                             @endif
 
                                             @if($produk->is_tersedia)
-                                                <a href="{{ $orderWaUrl }}" target="_blank" class="btn btn-sm btn-outline-success px-2.5 py-0.5 fw-bold" style="border-radius: 6px; font-size: 0.75rem;">
-                                                    <i class="fab fa-whatsapp me-1"></i>Pesan
+                                                <a href="{{ $orderWaUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success px-2.5 py-0.5 fw-bold umkm-btn-flex" style="border-radius: 6px; font-size: 0.75rem;">
+                                                    <i class="fab fa-whatsapp"></i>
+                                                    <span>Pesan</span>
                                                 </a>
                                             @endif
                                         </div>
@@ -325,8 +445,9 @@
             <div class="col-lg-4 col-12">
                 <!-- Card Rangkuman Skor Rating -->
                 <div class="card p-4 mb-4 shadow-xs" style="border-radius: 14px; border: 1px solid var(--nx-border); background: #ffffff;">
-                    <h6 class="fw-bold text-dark mb-3" style="font-size: 0.95rem;">
-                        <i class="fas fa-star text-warning me-1.5"></i>Rangkuman Ulasan Pembeli
+                    <h6 class="fw-bold text-dark mb-3" style="font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-star text-warning"></i>
+                        <span>Rangkuman Ulasan Pembeli</span>
                     </h6>
 
                     <div class="text-center py-2 mb-3">
@@ -340,18 +461,18 @@
                     </div>
 
                     <!-- Breakdown Bintang 5 sampai 1 -->
-                    <div class="d-flex flex-column gap-1.5" style="font-size: 0.78rem;">
+                    <div class="d-flex flex-column gap-2" style="font-size: 0.8rem;">
                         @for($s = 5; $s >= 1; $s--)
                             @php
                                 $cnt = $breakdown[$s] ?? 0;
                                 $pct = $totalReviewCount > 0 ? round(($cnt / $totalReviewCount) * 100) : 0;
                             @endphp
                             <div class="d-flex align-items-center gap-2">
-                                <span class="text-dark fw-bold" style="width: 45px;">{{ $s }} Bintang</span>
+                                <span class="text-dark fw-bold" style="white-space: nowrap; min-width: 72px; flex-shrink: 0;">{{ $s }} Bintang</span>
                                 <div class="progress flex-grow-1" style="height: 6px; border-radius: 10px; background: #E5EBE6;">
                                     <div class="progress-bar" style="width: {{ $pct }}%; background: {{ $s >= 4 ? '#285943' : ($s == 3 ? '#D97706' : '#DC2626') }};"></div>
                                 </div>
-                                <span class="text-muted" style="width: 28px; text-align: right;">{{ $cnt }}</span>
+                                <span class="text-muted flex-shrink-0" style="min-width: 24px; text-align: right;">{{ $cnt }}</span>
                             </div>
                         @endfor
                     </div>
@@ -360,9 +481,9 @@
                 <!-- Form Tulis / Edit Ulasan (Khusus Pembeli/Warga) -->
                 @if(Auth::check() && !$isOwner)
                     <div class="card p-4 shadow-xs" style="border-radius: 14px; border: 1px solid var(--nx-mint); background: #ffffff;">
-                        <h6 class="fw-bold text-dark mb-2" style="font-size: 0.95rem;">
-                            <i class="fas fa-pen-nib text-primary me-1.5"></i>
-                            {{ $myReview ? 'Perbarui Ulasan Anda' : 'Tulis Ulasan & Pengalaman' }}
+                        <h6 class="fw-bold text-dark mb-2" style="font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-pen-nib text-primary"></i>
+                            <span>{{ $myReview ? 'Perbarui Ulasan Anda' : 'Tulis Ulasan & Pengalaman' }}</span>
                         </h6>
                         <p class="small text-muted mb-3" style="font-size: 0.78rem;">Bagikan ulasan jujur setelah berbelanja untuk meningkatkan kepercayaan sesama warga.</p>
 
@@ -375,7 +496,7 @@
                             <!-- Pilih Bintang -->
                             <div class="mb-3">
                                 <label class="form-label small fw-bold text-dark">Beri Rating Usaha <span class="text-danger">*</span></label>
-                                <select name="rating" class="form-select form-select-sm fw-bold" required style="border-radius: 8px; height: 38px;">
+                                <select name="rating" class="form-select fw-bold" required style="border-radius: 10px; height: auto; min-height: 44px; padding: 10px 36px 10px 14px; line-height: 1.4; font-size: 0.86rem;">
                                     <option value="5" {{ ($myReview ? $myReview->rating : 5) == 5 ? 'selected' : '' }}>⭐⭐⭐⭐⭐ 5 Bintang (Sangat Puas)</option>
                                     <option value="4" {{ ($myReview ? $myReview->rating : 0) == 4 ? 'selected' : '' }}>⭐⭐⭐⭐ 4 Bintang (Puas / Bagus)</option>
                                     <option value="3" {{ ($myReview ? $myReview->rating : 0) == 3 ? 'selected' : '' }}>⭐⭐⭐ 3 Bintang (Cukup)</option>
@@ -387,11 +508,12 @@
                             <!-- Komentar Ulasan -->
                             <div class="mb-3">
                                 <label class="form-label small fw-bold text-dark">Pengalaman Belanja / Komentar <span class="text-danger">*</span></label>
-                                <textarea name="komentar" rows="3" class="form-control" required placeholder="Ceritakan kualitas rasa, produk, keramahan penjual, atau kecepatan pengiriman..." style="border-radius: 8px; font-size: 0.82rem; line-height: 1.45;">{{ $myReview ? $myReview->komentar : '' }}</textarea>
+                                <textarea name="komentar" rows="3" class="form-control" required placeholder="Ceritakan kualitas rasa, produk, keramahan penjual, atau kecepatan pengiriman..." style="border-radius: 10px; font-size: 0.84rem; line-height: 1.5;">{{ $myReview ? $myReview->komentar : '' }}</textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-sm w-100 py-2 fw-bold" style="border-radius: 8px;">
-                                <i class="fas fa-paper-plane me-1"></i>{{ $myReview ? 'Simpan Perubahan Ulasan' : 'Kirim Ulasan Pembeli' }}
+                            <button type="submit" class="btn btn-primary btn-sm w-100 py-2 fw-bold umkm-btn-flex justify-content-center" style="border-radius: 10px;">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>{{ $myReview ? 'Simpan Perubahan Ulasan' : 'Kirim Ulasan Pembeli' }}</span>
                             </button>
                         </form>
                     </div>
@@ -439,7 +561,7 @@
                                                 @endif
                                             </div>
                                             <small class="text-muted" style="font-size: 0.72rem;">
-                                                {{ $ulasan->created_at->translatedFormat('d F Y, H:i') }} WIB
+                                                {{ $ulasan->created_at->locale('id')->translatedFormat('d F Y, H:i') }} WIB
                                             </small>
                                         </div>
                                     </div>
@@ -506,7 +628,7 @@
                                                 <i class="fas fa-store text-success me-1"></i>Tanggapan Penjual ({{ $umkm->nama }})
                                             </strong>
                                             <small class="text-muted" style="font-size: 0.68rem;">
-                                                {{ $ulasan->balasan_at ? $ulasan->balasan_at->translatedFormat('d M Y') : '' }}
+                                                {{ $ulasan->balasan_at ? $ulasan->balasan_at->locale('id')->translatedFormat('d M Y') : '' }}
                                             </small>
                                         </div>
                                         <p class="mb-0 text-muted small" style="line-height: 1.45; font-size: 0.8rem;">
@@ -605,24 +727,29 @@
         <div class="row g-4">
             <div class="col-lg-8 col-12">
                 <div class="card p-4 mb-4 shadow-xs" style="border-radius: 14px; border: 1px solid var(--nx-border); background: #ffffff;">
-                    <h5 class="fw-bold text-dark mb-3" style="font-size: 1.05rem;">
-                        <i class="fas fa-circle-info text-success me-2"></i>Tentang Usaha &amp; Layanan
+                    <h5 class="fw-bold text-dark mb-3" style="font-size: 1.05rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-circle-info text-success"></i>
+                        <span>Tentang Usaha &amp; Layanan</span>
                     </h5>
                     <p class="text-dark small mb-4" style="line-height: 1.7; font-size: 0.88rem; white-space: pre-line;">
                         {{ $umkm->deskripsi ?: 'Usaha UMKM warga terdaftar resmi dalam lingkungan RW 018.' }}
                     </p>
 
                     <!-- Galeri Foto Produk -->
-                    <h6 class="fw-bold text-dark mb-3 pt-3 border-top" style="font-size: 0.95rem; border-color: var(--nx-border) !important;">
-                        <i class="fas fa-images text-primary me-2"></i>Galeri Foto Produk &amp; Suasana
-                    </h6>
+                    <div class="pt-3 border-top mb-3" style="border-color: var(--nx-border) !important;">
+                        <h6 class="fw-bold text-dark mb-0" style="font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-images text-primary"></i>
+                            <span>Galeri Foto Produk &amp; Suasana</span>
+                        </h6>
+                    </div>
 
-                    <div class="row g-2">
+                    <div class="row g-2.5">
                         @forelse($umkm->produks as $p)
                             <div class="col-md-4 col-6">
-                                <div class="rounded-3 overflow-hidden shadow-xs position-relative" style="height: 130px; background: #E5EBE6;">
+                                <div class="rounded-3 overflow-hidden shadow-xs position-relative" style="height: 140px; background: #E5EBE6;">
                                     <img src="{{ $p->foto_url }}" alt="{{ $p->nama_produk }}" class="w-100 h-100" style="object-fit: cover;">
-                                    <span class="position-absolute bottom-0 start-0 w-100 p-1.5 text-white small text-truncate" style="background: rgba(0,0,0,0.6); font-size: 0.7rem;">
+                                    <span class="position-absolute bottom-0 start-0 w-100 text-truncate"
+                                          style="background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.52) 65%, transparent 100%); color: #FFFFFF !important; padding: 16px 12px 8px; font-size: 0.76rem; font-weight: 600; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);">
                                         {{ $p->nama_produk }}
                                     </span>
                                 </div>
@@ -641,8 +768,9 @@
             <!-- Right Sidebar: Kontak & Lokasi -->
             <div class="col-lg-4 col-12">
                 <div class="card p-3.5 mb-3.5 shadow-xs" style="border-radius: 14px; border: 1px solid var(--nx-border); background: #ffffff;">
-                    <h6 class="fw-bold mb-3 text-dark" style="font-size: 0.95rem;">
-                        <i class="fas fa-address-card text-primary me-1.5"></i>Informasi Kontak Resmi
+                    <h6 class="fw-bold mb-3 text-dark" style="font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-address-card text-primary"></i>
+                        <span>Informasi Kontak Resmi</span>
                     </h6>
                     <ul class="list-unstyled mb-0 small" style="line-height: 1.8;">
                         <li class="pb-2 border-bottom">
@@ -669,14 +797,16 @@
                 </div>
 
                 <div class="card p-3.5 shadow-xs" style="border-radius: 14px; border: 1px solid var(--nx-border); background: #ffffff;">
-                    <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.95rem;">
-                        <i class="fas fa-handshake-angle text-success me-1.5"></i>Dukung Tetangga Kita
+                    <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-handshake-angle text-success"></i>
+                        <span>Dukung Tetangga Kita</span>
                     </h6>
                     <p class="small text-muted mb-3" style="font-size: 0.78rem; line-height: 1.5;">
                         Dengan berbelanja di UMKM warga, Anda ikut menggerakkan roda ekonomi lingkungan dan mempererat kerukunan antarwarga RW 018.
                     </p>
-                    <a href="{{ $whatsappUrl }}" target="_blank" class="btn btn-sm btn-primary w-100 py-2 fw-bold" style="border-radius: 8px;">
-                        <i class="fab fa-whatsapp me-1.5"></i>Order Langsung via WA
+                    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary w-100 py-2 fw-bold umkm-btn-flex justify-content-center" style="border-radius: 10px;">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Order Langsung via WA</span>
                     </a>
                 </div>
             </div>
